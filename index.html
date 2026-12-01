@@ -5,77 +5,584 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="MJAPANI TECH - A global digital ecosystem powered by technology and AI.">
-<title>MJAPANI TECH | Digital Ecosystem</title>
+<meta name="description" content="MJAPANI TECH - Your global digital ecosystem.">
+<title>MJAPANI TECH | Super Platform</title>
+
 <style>
+:root {
+  --gold:#d6ae54;
+  --bg:#080808;
+  --panel:#111;
+  --border:#292929;
+  --muted:#999;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:#fff;font-family:Arial,sans-serif;line-height:1.6}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #292929}
-.logo{font-size:23px;font-weight:900}
-.logo span,h1 span{color:#d6ae54}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#ccc;text-decoration:none;font-size:13px}
-.hero{min-height:510px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:65px 20px;background:radial-gradient(ellipse at top,#29200d,#080808 65%)}
-.tag{color:#e3bd6a;border:1px solid #755b2a;padding:7px 15px;border-radius:30px;font-size:12px;margin-bottom:25px}
-h1{font-size:clamp(38px,8vw,76px);line-height:1.1}
-.hero p{color:#aaa;max-width:600px;margin:22px 0}
-.btn{display:inline-block;background:#d6ae54;color:#080808;padding:13px 25px;border-radius:7px;text-decoration:none;font-weight:bold;margin:7px}
-.secondary{background:transparent;border:1px solid #d6ae54;color:#e3bd6a}
-.section{padding:65px 7%}
-.section h2{font-size:30px;margin-bottom:10px}
-.section>p{color:#999;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.service{background:#111;border:1px solid #292929;border-radius:12px;padding:23px;transition:.2s}
-.service:hover{border-color:#d6ae54;transform:translateY(-3px)}
-.service h3{color:#e3bd6a;margin-bottom:9px}
-.service p{color:#999;font-size:14px}
-footer{padding:30px 7%;border-top:1px solid #292929;text-align:center;color:#888;font-size:13px}
-@media(max-width:600px){header{flex-wrap:wrap;gap:15px}.hero{min-height:450px}}
+body {
+  background:var(--bg);
+  color:#fff;
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header {
+  height:70px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:#080808f5;
+  z-index:10;
+}
+.logo{font-size:22px;font-weight:900}
+.logo span{color:var(--gold)}
+.header-actions{display:flex;align-items:center;gap:12px}
+select {
+  background:#171717;
+  color:white;
+  border:1px solid #444;
+  padding:9px;
+  border-radius:7px;
+}
+.btn {
+  border:0;
+  padding:10px 17px;
+  border-radius:7px;
+  background:var(--gold);
+  color:#080808;
+  font-weight:bold;
+}
+.outline {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+}
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+.sidebar {
+  width:235px;
+  flex-shrink:0;
+  padding:25px 15px;
+  border-right:1px solid var(--border);
+  background:#0d0d0d;
+}
+.sidebar h4 {
+  color:#777;
+  font-size:11px;
+  letter-spacing:2px;
+  margin:20px 12px 10px;
+}
+.sidebar a {
+  display:block;
+  padding:11px 13px;
+  color:#bbb;
+  border-radius:7px;
+  font-size:14px;
+  margin:3px 0;
+}
+.sidebar a:hover,.sidebar a.active {
+  background:#242016;
+  color:var(--gold);
+}
+main{flex:1;min-width:0}
+.hero {
+  padding:85px 7%;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#30230c,#080808 68%);
+}
+.tag {
+  display:inline-block;
+  color:var(--gold);
+  border:1px solid #755b2a;
+  border-radius:30px;
+  padding:6px 15px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+.hero h1 {
+  font-size:clamp(38px,7vw,70px);
+  line-height:1.15;
+}
+.gold{color:var(--gold)}
+.hero p {
+  color:#aaa;
+  max-width:620px;
+  margin:20px auto;
+}
+.search {
+  display:flex;
+  max-width:550px;
+  margin:28px auto 0;
+  background:#171717;
+  border:1px solid #555;
+  border-radius:9px;
+  overflow:hidden;
+}
+.search input {
+  flex:1;
+  min-width:0;
+  background:transparent;
+  color:white;
+  border:0;
+  padding:15px;
+  outline:none;
+}
+.search button {
+  background:var(--gold);
+  border:0;
+  padding:0 20px;
+  font-weight:bold;
+}
+.section{padding:55px 5%}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:25px;
+}
+.section-heading h2{font-size:27px}
+.section-heading p{color:var(--muted);font-size:13px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(195px,1fr));
+  gap:17px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px;
+  transition:.2s;
+}
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+.card .symbol{font-size:28px;margin-bottom:12px}
+.card h3{color:var(--gold);font-size:17px;margin-bottom:7px}
+.card p{color:var(--muted);font-size:13px}
+.card a{display:inline-block;margin-top:15px;color:var(--gold);font-size:13px}
+.video-section{background:#0d0d0d}
+.video-card{padding:0;overflow:hidden}
+.video-thumb {
+  height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#32240c,#171717);
+  font-size:45px;
+}
+.video-info{padding:17px}
+.video-info h3{color:white;font-size:15px}
+.video-info p{color:#999;font-size:12px;margin-top:5px}
+.video-info a{color:var(--gold);font-size:13px;display:inline-block;margin-top:10px}
+.video-note{color:#888;font-size:12px;margin-top:20px}
+.about {
+  padding:55px 7%;
+  text-align:center;
+}
+.about p{color:#999;max-width:650px;margin:15px auto}
+footer {
+  padding:35px 6%;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:#888;
+}
+footer .logo{margin-bottom:10px}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:30;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-box {
+  max-width:400px;
+  width:100%;
+  padding:28px;
+  border:1px solid #554322;
+  background:#151515;
+  border-radius:14px;
+  text-align:center;
+}
+.modal-box p{color:#aaa;margin:12px 0}
+.modal-box button{margin-top:15px}
+.empty {
+  display:none;
+  color:#aaa;
+  padding:20px;
+  text-align:center;
+}
+@media(max-width:760px) {
+  .menu-btn{display:block}
+  .sidebar {
+    display:none;
+    position:fixed;
+    top:70px;
+    left:0;
+    bottom:0;
+    z-index:20;
+    overflow:auto;
+    width:250px;
+    box-shadow:10px 0 30px #000;
+  }
+  .sidebar.open{display:block}
+  header{padding:0 4%}
+  .header-actions{gap:6px}
+  .header-actions .btn{padding:8px;font-size:12px}
+  .logo{font-size:18px}
+  .hero{padding:65px 5%}
+  .section{padding:42px 5%}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .card{padding:15px}
+  .video-thumb{height:110px}
+}
+@media(max-width:380px) {
+  .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">MJAPANI <span>TECH.</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</nav>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <a class="logo" href="#home">MJAPANI <span>TECH.</span></a>
+  </div>
+
+  <div class="header-actions">
+    <select id="language" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="sw">Kiswahili</option>
+    </select>
+    <button class="btn outline" onclick="showModal('login')">Login</button>
+    <button class="btn" onclick="showModal('register')">Register</button>
+  </div>
 </header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <h4>MAIN MENU</h4>
+  <a class="active" href="#home">⌂ Home</a>
+  <a href="#services">▦ All Services</a>
+  <a href="#ai">✦ AI Center</a>
+  <a href="#cyber">♢ Cyber Shield</a>
+  <a href="#developer">⌘ Developer Hub</a>
+
+  <h4>DISCOVER</h4>
+  <a href="#marketplace">◈ Marketplace</a>
+  <a href="#education">▤ Education</a>
+  <a href="#entertainment">▶ Entertainment</a>
+  <a href="#videos">▣ Trending Videos</a>
+
+  <h4>BUSINESS</h4>
+  <a href="#business">▥ Business Center</a>
+  <a href="#hosting">☁ Hosting Center</a>
+  <a href="#support">◉ Support Center</a>
+
+  <h4>ACCOUNT</h4>
+  <a href="#account" onclick="showModal('login')">♙ My Account</a>
+  <a href="#premium" onclick="showModal('register')">★ Premium</a>
+</aside>
+
 <main>
+
 <section class="hero" id="home">
-<div class="tag">THE FUTURE IS DIGITAL</div>
-<h1>WELCOME TO<br><span>MJAPANI TECH</span></h1>
-<p>A global digital ecosystem powered by technology, artificial intelligence, innovation and creativity.</p>
-<div>
-<a class="btn" href="#services">Explore Platform</a>
-<a class="btn secondary" href="#about">Discover More</a>
-</div>
+  <div class="tag">THE FUTURE IS DIGITAL</div>
+  <h1 id="heroTitle">WELCOME TO<br><span class="gold">MJAPANI TECH</span></h1>
+  <p id="heroText">
+    A global digital ecosystem powered by technology,
+    artificial intelligence, innovation and creativity.
+  </p>
+
+  <div class="search">
+    <input id="searchInput" type="search"
+      placeholder="Search services, tools and resources..."
+      oninput="searchServices()">
+    <button onclick="searchServices()">SEARCH</button>
+  </div>
+  <br>
+  <a class="btn" href="#services">Explore Platform →</a>
 </section>
+
 <section class="section" id="services">
-<h2>Explore Our Ecosystem</h2>
-<p>Everything you need, connected in one digital platform.</p>
-<div class="grid">
-<article class="service"><h3>AI Center</h3><p>Discover artificial intelligence tools and smart assistants.</p></article>
-<article class="service"><h3>Cyber Shield</h3><p>Explore cybersecurity education and digital protection.</p></article>
-<article class="service"><h3>Developer Hub</h3><p>Programming, development resources and APIs.</p></article>
-<article class="service"><h3>Marketplace</h3><p>Discover digital products and services.</p></article>
-<article class="service"><h3>Education</h3><p>Learn new skills through courses and tutorials.</p></article>
-<article class="service"><h3>Entertainment</h3><p>Explore digital media and creative content.</p></article>
-<article class="service"><h3>Business Center</h3><p>Tools and resources for digital businesses.</p></article>
-<article class="service"><h3>Hosting Center</h3><p>Discover website hosting and deployment services.</p></article>
-</div>
+  <div class="section-heading">
+    <div>
+      <h2 id="serviceTitle">Explore Our Ecosystem</h2>
+      <p>Everything you need, connected in one platform.</p>
+    </div>
+  </div>
+
+  <div class="grid" id="serviceGrid">
+
+    <article class="card" id="ai" data-search="ai artificial intelligence chatbot assistant">
+      <div class="symbol">✦</div>
+      <h3>AI Center</h3>
+      <p>Discover artificial intelligence tools and smart assistants.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" id="cyber" data-search="cyber security protection ethical hacking">
+      <div class="symbol">♢</div>
+      <h3>Cyber Shield</h3>
+      <p>Learn cybersecurity, digital safety and protection.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" id="developer" data-search="developer coding programming api">
+      <div class="symbol">⌘</div>
+      <h3>Developer Hub</h3>
+      <p>Programming, development resources and APIs.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" id="marketplace" data-search="marketplace digital products shopping">
+      <div class="symbol">◈</div>
+      <h3>Marketplace</h3>
+      <p>Discover digital products and services.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" id="education" data-search="education learning courses tutorials">
+      <div class="symbol">▤</div>
+      <h3>Education</h3>
+      <p>Learn new skills through courses and tutorials.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" id="entertainment" data-search="entertainment music videos media">
+      <div class="symbol">▶</div>
+      <h3>Entertainment</h3>
+      <p>Explore music, videos and creative content.</p>
+      <a href="#videos">Explore →</a>
+    </article>
+
+    <article class="card" id="business" data-search="business management finance tools">
+      <div class="symbol">▥</div>
+      <h3>Business Center</h3>
+      <p>Tools and resources for digital businesses.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" id="hosting" data-search="hosting website deployment cloud">
+      <div class="symbol">☁</div>
+      <h3>Hosting Center</h3>
+      <p>Website hosting and deployment resources.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" data-search="community social profiles messaging">
+      <div class="symbol">◎</div>
+      <h3>Community</h3>
+      <p>Connect, communicate and share ideas.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" data-search="wallet payments transactions finance">
+      <div class="symbol">◉</div>
+      <h3>Digital Wallet</h3>
+      <p>Manage your digital transactions and payments.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" data-search="support customer help assistance">
+      <div class="symbol">✉</div>
+      <h3>Support Center</h3>
+      <p>Get help and assistance with our services.</p>
+      <a href="#account" onclick="showModal('login')">Explore →</a>
+    </article>
+
+    <article class="card" id="premium" data-search="premium membership subscriptions">
+      <div class="symbol">★</div>
+      <h3>Premium</h3>
+      <p>Discover additional membership features.</p>
+      <a href="#account" onclick="showModal('register')">Explore →</a>
+    </article>
+
+  </div>
+  <div class="empty" id="empty">No matching services found.</div>
 </section>
-<section class="section" id="about">
-<h2>One Platform. Unlimited Possibilities.</h2>
-<p>MJAPANI TECH is building a connected digital ecosystem for people, creators, developers and businesses worldwide.</p>
+
+<!-- TRENDING VIDEOS -->
+<section class="section video-section" id="videos">
+  <div class="section-heading">
+    <div>
+      <h2>▶ TRENDING VIDEOS</h2>
+      <p>Discover popular topics and explore video content.</p>
+    </div>
+    <span class="tag">VIDEO DISCOVERY</span>
+  </div>
+
+  <div class="grid">
+
+    <article class="card video-card">
+      <div class="video-thumb">▶</div>
+      <div class="video-info">
+        <h3>Technology Trends</h3>
+        <p>Discover the latest technology videos.</p>
+        <a target="_blank" rel="noopener"
+          href="https://www.youtube.com/results?search_query=technology+trending+videos">
+          Explore Videos →
+        </a>
+      </div>
+    </article>
+
+    <article class="card video-card">
+      <div class="video-thumb">✦</div>
+      <div class="video-info">
+        <h3>Artificial Intelligence</h3>
+        <p>Explore AI news, tools and discoveries.</p>
+        <a target="_blank" rel="noopener"
+          href="https://www.youtube.com/results?search_query=AI+trending+videos">
+          Explore Videos →
+        </a>
+      </div>
+    </article>
+
+    <article class="card video-card">
+      <div class="video-thumb">🎮</div>
+      <div class="video-info">
+        <h3>Gaming Trends</h3>
+        <p>Discover gaming news and popular videos.</p>
+        <a target="_blank" rel="noopener"
+          href="https://www.youtube.com/results?search_query=gaming+trending+videos">
+          Explore Videos →
+        </a>
+      </div>
+    </article>
+
+    <article class="card video-card">
+      <div class="video-thumb">🎵</div>
+      <div class="video-info">
+        <h3>Music & Entertainment</h3>
+        <p>Discover music and entertainment videos.</p>
+        <a target="_blank" rel="noopener"
+          href="https://www.youtube.com/results?search_query=music+trending+videos">
+          Explore Videos →
+        </a>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="video-note">
+    Video discovery currently links to YouTube searches.
+    A live trending video feed will be integrated in a future update.
+  </p>
 </section>
+
+<section class="about" id="about">
+  <h2>One Platform. <span class="gold">Unlimited Possibilities.</span></h2>
+  <p>
+    MJAPANI TECH is building a connected digital ecosystem
+    for people, creators, developers and businesses worldwide.
+  </p>
+  <a class="btn" href="#services">Discover More</a>
+</section>
+
 </main>
+</div>
+
 <footer id="contact">
-<div class="logo">MJAPANI <span>TECH.</span></div>
-<p>LEARN • BUILD • INNOVATE</p>
-<p>© 2026 MJAPANI TECH. All rights reserved.</p>
+  <div class="logo">MJAPANI <span>TECH.</span></div>
+  <p>LEARN • BUILD • INNOVATE</p>
+  <p>Global Digital Ecosystem</p>
+  <p>© 2026 MJAPANI TECH. All rights reserved.</p>
 </footer>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <h2 id="modalTitle">Welcome</h2>
+    <p id="modalText">
+      Account registration and authentication will be connected
+      when our secure account system is ready.
+    </p>
+    <button class="btn" onclick="hideModal()">Close</button>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function searchServices(){
+  const query=document.getElementById('searchInput').value.toLowerCase();
+  const cards=document.querySelectorAll('#serviceGrid .card');
+  let count=0;
+
+  cards.forEach(card=>{
+    const content=(card.innerText+' '+card.dataset.search).toLowerCase();
+    const match=content.includes(query);
+    card.style.display=match?'':'none';
+    if(match)count++;
+  });
+
+  document.getElementById('empty').style.display=count?'none':'block';
+}
+
+function showModal(type){
+  document.getElementById('modalTitle').innerText=
+    type==='login'?'Login Coming Soon':'Registration Coming Soon';
+  document.getElementById('modalText').innerText=
+    'Our secure account system is being developed. Stay tuned for the launch of MJAPANI TECH accounts.';
+  document.getElementById('modal').style.display='flex';
+}
+
+function hideModal(){
+  document.getElementById('modal').style.display='none';
+}
+
+function closeModal(event){
+  if(event.target.id==='modal')hideModal();
+}
+
+const translations={
+en:{
+title:'WELCOME TO<br><span class="gold">MJAPANI TECH</span>',
+description:'A global digital ecosystem powered by technology, artificial intelligence, innovation and creativity.',
+services:'Explore Our Ecosystem',
+search:'Search services, tools and resources...',
+button:'SEARCH'
+},
+sw:{
+title:'KARIBU<br><span class="gold">MJAPANI TECH</span>',
+description:'Mfumo wa kidigitali wa kimataifa unaoendeshwa na teknolojia, akili bandia, ubunifu na maendeleo.',
+services:'Gundua Huduma Zetu',
+search:'Tafuta huduma, zana na rasilimali...',
+button:'TAFUTA'
+}
+};
+
+function changeLanguage(){
+  const lang=document.getElementById('language').value;
+  const t=translations[lang]||translations.en;
+  document.getElementById('heroTitle').innerHTML=t.title;
+  document.getElementById('heroText').innerText=t.description;
+  document.getElementById('serviceTitle').innerText=t.services;
+  document.getElementById('searchInput').placeholder=t.search;
+  document.querySelector('.search button').innerText=t.button;
+  document.documentElement.lang=lang;
+}
+</script>
+
 </body>
 </html>
+
