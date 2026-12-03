@@ -9,20 +9,20 @@
 <style>
 :root{--gold:#d6ae54;--bg:#080808;--panel:#111;--border:#292929;--muted:#999}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.6}
 a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
-header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:#080808f5;z-index:20}
-.logo{font-size:22px;font-weight:900}.logo span,.gold{color:var(--gold)}
+header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:#080808f5;z-index:40;backdrop-filter:blur(12px)}
+.logo{font-size:22px;font-weight:900;white-space:nowrap}.logo span,.gold{color:var(--gold)}
 .header-actions{display:flex;align-items:center;gap:10px}
 select{background:#171717;color:white;border:1px solid #444;padding:9px;border-radius:7px}
 .btn{display:inline-block;border:0;padding:10px 17px;border-radius:7px;background:var(--gold);color:#080808;font-weight:bold}
 .outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
 .layout{display:flex;min-height:calc(100vh - 70px)}
-.sidebar{width:235px;flex-shrink:0;padding:25px 15px;border-right:1px solid var(--border);background:#0d0d0d}
+.sidebar{width:245px;flex-shrink:0;padding:25px 15px;border-right:1px solid var(--border);background:#0d0d0d;position:sticky;top:70px;height:calc(100vh - 70px);overflow-y:auto}
 .sidebar h4{color:#777;font-size:11px;letter-spacing:2px;margin:20px 12px 10px}
-.sidebar a{display:block;padding:11px 13px;color:#bbb;border-radius:7px;font-size:14px;margin:3px 0}
+.sidebar a{display:block;padding:11px 13px;color:#bbb;border-radius:7px;font-size:14px;margin:3px 0;transition:.2s}
 .sidebar a:hover,.sidebar a.active{background:#242016;color:var(--gold)}
 main{flex:1;min-width:0}
 .hero{padding:75px 7%;text-align:center;background:radial-gradient(ellipse at top,#30230c,#080808 68%)}
@@ -40,6 +40,12 @@ main{flex:1;min-width:0}
 .card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .symbol{font-size:28px;margin-bottom:10px}.card h3{color:var(--gold);font-size:17px;margin-bottom:7px}
 .card p{color:var(--muted);font-size:13px}.card a.text-link{display:inline-block;margin-top:14px;color:var(--gold);font-size:13px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick-link{display:flex;align-items:center;gap:12px;padding:15px;background:#111;border:1px solid var(--border);border-radius:10px;transition:.2s}
+.quick-link:hover{border-color:var(--gold);background:#19150d}
+.quick-icon{font-size:24px}.quick-link strong{display:block;font-size:13px;color:#fff}.quick-link small{display:block;color:var(--muted);font-size:11px}
+.dashboard-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:#101010;color:#aaa;font-size:12px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#d6ae54;display:inline-block}
 .movie-card{padding:0;overflow:hidden}.poster{height:190px;background:linear-gradient(135deg,#39290e,#171717);display:flex;align-items:center;justify-content:center;font-size:48px;color:var(--gold)}
 .movie-info{padding:16px}.movie-info h3{color:#fff}.price{color:var(--gold);font-weight:bold;margin:8px 0}
 .video-section{background:#0d0d0d}.video-thumb{height:130px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#32240c,#171717);font-size:42px}
@@ -52,30 +58,29 @@ footer{padding:35px 6%;border-top:1px solid var(--border);text-align:center;colo
 .field textarea{min-height:90px;resize:vertical}
 .notice{border:1px solid #554322;background:#17130b;color:#d9c18e;padding:13px;border-radius:8px;font-size:13px;margin:15px 0}
 .muted{color:var(--muted);font-size:13px}.empty{display:none;color:#aaa;padding:20px;text-align:center}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:40;align-items:center;justify-content:center;padding:18px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:60;align-items:center;justify-content:center;padding:18px}
 .modal-box{max-width:480px;width:100%;padding:25px;border:1px solid #554322;background:#151515;border-radius:14px}
-.modal-box h2{color:var(--gold);margin-bottom:10px}.modal-box p{color:#bbb;margin:8px 0}
+.modal-box h2{color:var(--gold);margin-bottom:10px}.modal-box p{color:#bbb;margin:8px 0;white-space:pre-line}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:900px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-.menu-btn{display:block}.sidebar{display:none;position:fixed;top:70px;left:0;bottom:0;z-index:30;overflow:auto;width:250px;box-shadow:10px 0 30px #000}
+.menu-btn{display:block}.sidebar{display:none;position:fixed;top:70px;left:0;bottom:0;z-index:35;overflow:auto;width:260px;height:auto;box-shadow:10px 0 30px #000}
 .sidebar.open{display:block}header{padding:0 4%}.header-actions{gap:5px}.header-actions select{max-width:105px;padding:7px;font-size:12px}
 .logo{font-size:18px}.hero{padding:58px 5%}.section{padding:40px 5%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{padding:15px}.movie-card{padding:0}.poster{height:130px}
-.form-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}.quick-grid{gap:9px}.quick-link{padding:12px 10px}
 }
-@media(max-width:380px){.grid{grid-template-columns:1fr}.header-actions select{max-width:90px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.header-actions select{max-width:90px}.quick-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header>
  <div style="display:flex;align-items:center;gap:12px">
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" id="menuButton">☰</button>
   <a class="logo" href="#home">MJAPANI <span>TECH.</span></a>
  </div>
  <div class="header-actions">
-  <select id="language" onchange="changeLanguage()" aria-label="Language">
-   <option value="en">English</option><option value="sw">Kiswahili</option>
-  </select>
+  <select id="language" onchange="changeLanguage()" aria-label="Language"><option value="en">English</option><option value="sw">Kiswahili</option></select>
   <span class="muted" style="font-size:12px">Direct Access</span>
  </div>
 </header>
@@ -83,6 +88,7 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <aside class="sidebar" id="sidebar">
  <h4>MAIN MENU</h4>
  <a class="active" href="#home" onclick="closeMenu()">⌂ Home</a>
+ <a href="#quick-access" onclick="closeMenu()">⚡ Quick Access</a>
  <a href="#services" onclick="closeMenu()">▦ All Services</a>
  <a href="#ai" onclick="closeMenu()">✦ AI Center</a>
  <a href="#cyber" onclick="closeMenu()">♢ Cyber Shield</a>
@@ -98,20 +104,29 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
  <a href="#hosting" onclick="closeMenu()">☁ Hosting Center</a>
  <a href="#support" onclick="closeMenu()">◉ Support Center</a>
  <h4>COMING LATER</h4>
- <a href="#future">◉ Digital Wallet</a>
- <a href="#future">★ Premium Membership</a>
+ <a href="#future" onclick="closeMenu()">◉ Digital Wallet</a>
+ <a href="#future" onclick="closeMenu()">★ Premium Membership</a>
 </aside>
 <main>
 <section class="hero" id="home">
  <div class="tag">THE FUTURE IS DIGITAL</div>
  <h1 id="heroTitle">WELCOME TO<br><span class="gold">MJAPANI TECH</span></h1>
  <p id="heroText">A global digital ecosystem powered by technology, artificial intelligence, innovation and creativity.</p>
- <div class="search">
-  <input id="searchInput" type="search" placeholder="Search services, tools and resources..." oninput="searchServices()">
-  <button onclick="searchServices()">SEARCH</button>
- </div><br>
- <a class="btn" href="#services">Explore Platform →</a>
+ <div class="search"><input id="searchInput" type="search" placeholder="Search services, tools and resources..." oninput="searchServices()"><button onclick="searchServices()">SEARCH</button></div><br>
+ <a class="btn" href="#quick-access">Explore Platform →</a>
 </section>
+
+<section class="section" id="quick-access">
+ <div class="section-heading"><div><h2>⚡ Quick Access</h2><p>Jump directly to the most-used areas of MJAPANI TECH.</p></div><span class="tag">START HERE</span></div>
+ <div class="quick-grid">
+  <a class="quick-link" href="#ai"><span class="quick-icon">✦</span><span><strong>AI Center</strong><small>AI tools & assistants</small></span></a>
+  <a class="quick-link" href="#movies"><span class="quick-icon">🎬</span><span><strong>Movies & Clips</strong><small>Digital entertainment</small></span></a>
+  <a class="quick-link" href="#advertise"><span class="quick-icon">📢</span><span><strong>Advertise</strong><small>Promote your channel</small></span></a>
+  <a class="quick-link" href="#support"><span class="quick-icon">✉</span><span><strong>Support</strong><small>Get assistance</small></span></a>
+ </div>
+ <div class="dashboard-note"><span class="status-dot"></span> MJAPANI TECH is in active development. Some services are previews and will be enabled in upcoming releases.</div>
+</section>
+
 <section class="section" id="services">
  <div class="section-heading"><div><h2 id="serviceTitle">Explore Our Ecosystem</h2><p>Everything you need, connected in one platform.</p></div></div>
  <div class="grid" id="serviceGrid">
@@ -157,7 +172,7 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
  </div>
 </section>
 
-<section class="section" id="videos">
+<section class="section video-section" id="videos">
  <div class="section-heading"><div><h2>▶ TRENDING VIDEOS</h2><p>Discover popular topics and explore video content.</p></div><span class="tag">VIDEO DISCOVERY</span></div>
  <div class="grid">
   <article class="card" style="padding:0;overflow:hidden"><div class="video-thumb">▶</div><div style="padding:16px"><h3>Technology Trends</h3><p>Discover the latest technology videos.</p><a class="text-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=technology+trending+videos">Explore Videos →</a></div></article>
@@ -175,7 +190,6 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
   <article class="card"><div class="symbol">★</div><h3>Premium Membership</h3><p>Premium subscriptions will be introduced in a future release.</p><span class="tag" style="margin:12px 0 0">COMING LATER</span></article>
  </div>
 </section>
-
 <section class="about" id="about"><h2>One Platform. <span class="gold">Unlimited Possibilities.</span></h2><p>MJAPANI TECH is building a connected digital ecosystem for people, creators, developers and businesses worldwide.</p><a class="btn" href="#services">Discover More</a></section>
 </main>
 </div>
@@ -185,13 +199,22 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
  <div class="modal-box"><h2 id="modalTitle">MJAPANI TECH</h2><p id="modalText"></p><div class="modal-actions"><button class="btn" onclick="hideModal()">Close</button></div></div>
 </div>
 <script>
-function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
-function closeMenu(){document.getElementById('sidebar').classList.remove('open')}
+function toggleMenu(){
+ const sidebar=document.getElementById('sidebar');
+ const button=document.getElementById('menuButton');
+ const opened=sidebar.classList.toggle('open');
+ button.setAttribute('aria-expanded',String(opened));
+}
+function closeMenu(){
+ document.getElementById('sidebar').classList.remove('open');
+ document.getElementById('menuButton').setAttribute('aria-expanded','false');
+}
 function searchServices(){
  const q=document.getElementById('searchInput').value.toLowerCase().trim();
  const cards=document.querySelectorAll('#serviceGrid .card');let count=0;
  cards.forEach(card=>{const data=(card.innerText+' '+(card.dataset.search||'')).toLowerCase();const ok=data.includes(q);card.style.display=ok?'':'none';if(ok)count++});
  document.getElementById('empty').style.display=count?'none':'block';
+ document.getElementById('services').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function showInfo(title,message){document.getElementById('modalTitle').innerText=title;document.getElementById('modalText').innerText=message;document.getElementById('modal').style.display='flex'}
 function hideModal(){document.getElementById('modal').style.display='none'}
@@ -204,8 +227,7 @@ function submitAd(e){
   url:document.getElementById('channelUrl').value.trim(),
   description:document.getElementById('channelDescription').value.trim()
  };
- // This is a local preview only. No data is sent or stored until a secure backend endpoint is connected.
- document.getElementById('adMessage').textContent='Your details are ready, but this preview does not submit or save a real request yet. The secure Supabase submission and payment verification will be connected in the next step.';
+ document.getElementById('adMessage').textContent='Preview only: no request has been submitted or saved.';
  showInfo('Request preview','Channel: '+details.channelName+'\nContact: '+details.phone+'\nLink: '+details.url+'\n\nNo request has been sent and no payment has been made.');
 }
 const translations={
@@ -218,6 +240,12 @@ function changeLanguage(){
  document.getElementById('serviceTitle').innerText=t.services;document.getElementById('searchInput').placeholder=t.search;
  document.querySelector('.search button').innerText=t.button;document.documentElement.lang=lang;
 }
+document.querySelectorAll('.sidebar a[href^="#"]').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.querySelectorAll('.sidebar a').forEach(item=>item.classList.remove('active'));
+  link.classList.add('active');
+ });
+});
 </script>
 </body>
-</html>
+ </html>
