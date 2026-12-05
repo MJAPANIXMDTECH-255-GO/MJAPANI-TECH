@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>MJAPANI TECH | Super Admin</title>
+<style>
+:root{--gold:#d6ae54;--bg:#080808;--panel:#121212;--panel2:#191919;--white:#f5f5f5;--muted:#aaa;--line:#302817;--red:#d45b5b;--green:#68c28a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:5;background:#090909;border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:18px}.brand span{color:#fff}.topright{display:flex;gap:8px;align-items:center}.pill{border:1px solid #5c4a25;border-radius:30px;padding:5px 10px;color:var(--gold);font-size:11px}
+button,.btn{border:1px solid #6b5427;background:#171717;color:var(--gold);padding:10px 13px;border-radius:8px;font-weight:700}.primary{background:var(--gold);color:#080808;border-color:var(--gold)}.danger{border-color:#713535;color:#ff8d8d}.muted{color:var(--muted)}main{max-width:1200px;margin:auto;padding:18px}.panel{background:var(--panel);border:1px solid #292929;border-radius:13px;padding:17px;margin:14px 0}.login-wrap{max-width:430px;margin:8vh auto}.login-wrap h1{color:var(--gold);margin:0 0 5px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#ccc}.field input,.field textarea,.field select{width:100%;padding:12px;background:#090909;border:1px solid #45403a;border-radius:8px;color:white}.field textarea{min-height:85px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.error{color:#ff9292;font-size:13px}.success{color:var(--green);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{background:linear-gradient(145deg,#1a1a1a,#101010);border:1px solid #302817;border-radius:12px;padding:15px}.stat b{display:block;color:var(--gold);font-size:25px}.stat span{font-size:12px;color:var(--muted)}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.section-title h2{color:var(--gold);font-size:20px;margin:0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab.active{background:var(--gold);color:#080808}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #292929;font-size:13px}th{color:var(--gold)}.status{font-size:11px;padding:4px 8px;border:1px solid #514222;border-radius:20px;color:var(--gold)}.status.published{color:var(--green);border-color:#315d40}.status.draft{color:#bbb}.rowactions{display:flex;gap:6px}.rowactions button{padding:6px 9px;font-size:11px}.empty{text-align:center;padding:25px;color:var(--muted);border:1px dashed #514222;border-radius:9px}.modulegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.module{border:1px solid #302817;border-radius:10px;padding:14px;background:#101010}.module b{color:#fff;display:block}.module small{color:var(--muted)}.module em{font-style:normal;color:var(--gold);font-size:10px;display:inline-block;margin-top:8px}.notice{background:#17140e;border-left:3px solid var(--gold);padding:11px 13px;color:#ccc;font-size:12px;margin:12px 0}.poster-preview{max-width:100px;max-height:130px;object-fit:cover;border-radius:6px;border:1px solid #444}.footer{text-align:center;color:#777;font-size:11px;padding:22px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.modulegrid{grid-template-columns:repeat(2,1fr)}main{padding:12px}.panel{padding:13px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(max-width:420px){header{padding:11px}.brand{font-size:15px}.grid{gap:8px}.stat{padding:11px}.stat b{font-size:21px}.modulegrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">MJAPANI <span>TECH.</span> <small style="font-size:10px;color:#aaa">SUPER ADMIN</small></div>
+ <div class="topright"><span id="rolePill" class="pill hidden">OWNER</span><button id="logoutBtn" class="hidden">Logout</button></div>
+</header>
+
+<main>
+<section id="loginView" class="login-wrap panel">
+ <h1>SUPER ADMIN</h1>
+ <p class="muted">Secure access to MJAPANI TECH management.</p>
+ <div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div>
+ <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"></div>
+ <button id="loginBtn" class="primary" style="width:100%">Sign in</button>
+ <p id="loginMessage" class="error" aria-live="polite"></p>
+ <p class="hint">This login is separate from the public MJAPANI TECH homepage.</p>
+</section>
+
+<section id="adminView" class="hidden">
+ <div class="panel">
+  <div class="section-title"><div><h2>Welcome to Super Admin</h2><div class="muted" id="welcomeEmail" style="font-size:13px"></div></div><span class="pill">OWNER CONTROL</span></div>
+  <div class="notice">Your account is checked against the Supabase admin_users table. Only authorised admin accounts can access this dashboard.</div>
+ </div>
+ <div class="grid">
+  <div class="stat"><b id="totalCount">0</b><span>Total media items</span></div>
+  <div class="stat"><b id="publishedCount">0</b><span>Published</span></div>
+  <div class="stat"><b id="draftCount">0</b><span>Drafts</span></div>
+  <div class="stat"><b id="movieCount">0</b><span>Movies & DJ Clips</span></div>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" data-tab="media">Movies & DJ Clips</button>
+  <button class="tab" data-tab="modules">All Platform Areas</button>
+ </div>
+
+ <section id="mediaTab" class="panel">
+  <div class="section-title"><h2>Media Catalogue Management</h2><button class="primary" id="newItemBtn">+ Add media</button></div>
+  <p class="hint">Create a movie or DJ clip, upload its poster, then save it as Draft or Published.</p>
+  <div id="mediaFormWrap" class="panel hidden" style="background:#0d0d0d">
+   <div class="section-title"><h2 id="formTitle">Add media</h2><button id="cancelFormBtn">Close</button></div>
+   <form id="mediaForm">
+    <input type="hidden" id="itemId">
+    <div class="formgrid">
+     <div class="field"><label for="title">Title *</label><input id="title" required maxlength="160"></div>
+     <div class="field"><label for="creator">Creator / DJ / Studio</label><input id="creator" maxlength="120"></div>
+     <div class="field"><label for="category">Category *</label><select id="category" required><option value="movie">Movie</option><option value="dj_clip">DJ Clip</option></select></div>
+     <div class="field"><label for="price">Price</label><input id="price" type="number" min="0" step="0.01" value="0"></div>
+     <div class="field"><label for="currency">Currency</label><select id="currency"><option value="TZS">TZS</option><option value="USD">USD</option></select></div>
+     <div class="field"><label for="status">Publication status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+     <div class="field wide"><label for="description">Description</label><textarea id="description" maxlength="2000"></textarea></div>
+     <div class="field"><label for="posterFile">Poster image</label><input id="posterFile" type="file" accept="image/*"><span class="hint">Recommended: JPG, PNG or WebP. Max 5 MB.</span></div>
+     <div class="field"><label for="mediaUrl">Media / viewing URL (optional)</label><input id="mediaUrl" type="url" placeholder="https://..."><span class="hint">Only add content you own or are authorised to distribute.</span></div>
+     <div class="field wide"><img id="posterPreview" class="poster-preview hidden" alt="Poster preview"><div id="currentPoster" class="hint"></div></div>
+    </div>
+    <div class="actions"><button class="primary" type="submit" id="saveItemBtn">Save media</button><button type="button" id="cancelFormBtn2">Cancel</button></div>
+    <p id="formMessage" class="hint" aria-live="polite"></p>
+   </form>
+  </div>
+  <div class="toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+   <input id="filterSearch" placeholder="Search title..." style="flex:1;min-width:150px;background:#090909;color:white;border:1px solid #45403a;border-radius:8px;padding:10px">
+   <select id="filterCategory" style="background:#090909;color:white;border:1px solid #45403a;border-radius:8px;padding:10px"><option value="">All categories</option><option value="movie">Movies</option><option value="dj_clip">DJ Clips</option></select>
+   <select id="filterStatus" style="background:#090909;color:white;border:1px solid #45403a;border-radius:8px;padding:10px"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option></select>
+  </div>
+  <div id="mediaList" class="tablewrap"><div class="empty">Loading catalogue...</div></div>
+ </section>
+
+ <section id="modulesTab" class="panel hidden">
+  <h2 style="color:var(--gold);margin-top:0">Platform Management</h2>
+  <p class="hint">These areas are planned for later phases. They are not connected to management actions yet.</p>
+  <div class="modulegrid">
+   <div class="module"><b>Users Management</b><small>Accounts and permissions</small><em>PLANNED</em></div>
+   <div class="module"><b>AI Center</b><small>AI tools and assistants</small><em>PLANNED</em></div>
+   <div class="module"><b>Cyber Shield</b><small>Cybersecurity services</small><em>PLANNED</em></div>
+   <div class="module"><b>Developer Hub</b><small>Development services</small><em>PLANNED</em></div>
+   <div class="module"><b>Marketplace</b><small>Products and orders</small><em>PLANNED</em></div>
+   <div class="module"><b>Education</b><small>Courses and learning</small><em>PLANNED</em></div>
+   <div class="module"><b>Business Center</b><small>Business services</small><em>PLANNED</em></div>
+   <div class="module"><b>Hosting Center</b><small>Hosting services</small><em>PLANNED</em></div>
+   <div class="module"><b>Advertisements</b><small>Channel promotion requests</small><em>PLANNED</em></div>
+   <div class="module"><b>Support Center</b><small>Tickets and replies</small><em>PLANNED</em></div>
+   <div class="module"><b>Languages</b><small>Platform translations</small><em>PLANNED</em></div>
+   <div class="module"><b>Analytics</b><small>Traffic and platform reports</small><em>PLANNED</em></div>
+   <div class="module"><b>Wallet & Payments</b><small>Future payment system</small><em>PLANNED</em></div>
+   <div class="module"><b>Platform Settings</b><small>Global configuration</small><em>PLANNED</em></div>
+  </div>
+ </section>
+</section>
+<div class="footer">MJAPANI TECH · Secure Administration</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Public project configuration. A publishable key is designed for browser use.
+// Never place a Supabase secret/service_role key in this file.
+const SUPABASE_URL = "https://dqrgsngfvvhfsjfukdhw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_22HBXv3at1QJl1L1i-eIVQ_KfHm9dTZ";
+const POSTER_BUCKET = "movie-posters";
+
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let isOwner = false;
+let mediaRows = [];
+let existingPosterUrl = "";
+
+function message(el, text, kind="hint"){el.textContent=text;el.className=kind;}
+function safe(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function verifyAdmin(user){
+ const {data,error}=await client.from("admin_users").select("role").eq("user_id",user.id).maybeSingle();
+ if(error) throw error;
+ if(!data) throw new Error("This account is not authorised as a MJAPANI TECH admin.");
+ return data.role || "admin";
+}
+async function showAdmin(user){
+ currentUser=user;
+ try{
+  const role=await verifyAdmin(user);
+  isOwner=role==="owner";
+  $("loginView").classList.add("hidden");
+  $("adminView").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  $("rolePill").classList.remove("hidden");
+  $("rolePill").textContent=role.toUpperCase();
+  $("welcomeEmail").textContent=user.email || "";
+  await loadMedia();
+ }catch(err){
+  await client.auth.signOut();
+  $("loginMessage").textContent=err.message || "Admin verification failed.";
+  $("loginView").classList.remove("hidden");
+  $("adminView").classList.add("hidden");
+ }
+}
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim(),password=$("password").value;
+ message($("loginMessage"),"Signing in...","hint");
+ const {data,error}=await client.auth.signInWithPassword({email,password});
+ if(error){message($("loginMessage"),error.message,"error");return;}
+ await showAdmin(data.user);
+});
+$("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();location.reload();});
+client.auth.getSession().then(async({data})=>{if(data.session) await showAdmin(data.session.user);});
+
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
+ $("mediaTab").classList.toggle("hidden",btn.dataset.tab!=="media");
+ $("modulesTab").classList.toggle("hidden",btn.dataset.tab!=="modules");
+}));
+
+function resetForm(){
+ $("mediaForm").reset();$("itemId").value="";$("price").value="0";$("status").value="draft";
+ $("posterPreview").classList.add("hidden");$("posterPreview").src="";
+ $("currentPoster").textContent="";$("formTitle").textContent="Add media";
+ $("saveItemBtn").textContent="Save media";existingPosterUrl="";
+ message($("formMessage"),"");
+}
+function closeForm(){$("mediaFormWrap").classList.add("hidden");resetForm();}
+$("newItemBtn").addEventListener("click",()=>{resetForm();$("mediaFormWrap").classList.remove("hidden");$("mediaFormWrap").scrollIntoView({behavior:"smooth"});});
+$("cancelFormBtn").addEventListener("click",closeForm);
+$("cancelFormBtn2").addEventListener("click",closeForm);
+$("posterFile").addEventListener("change",()=>{
+ const file=$("posterFile").files[0];if(!file)return;
+ if(file.size>5*1024*1024){message($("formMessage"),"Poster is larger than 5 MB.","error");$("posterFile").value="";return;}
+ if(!file.type.startsWith("image/")){message($("formMessage"),"Please select an image file.","error");$("posterFile").value="";return;}
+ $("posterPreview").src=URL.createObjectURL(file);$("posterPreview").classList.remove("hidden");
+});
+
+async function uploadPoster(file){
+ if(!file)return existingPosterUrl || null;
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+ const path=`${Date.now()}-${crypto.randomUUID()}.${ext}`;
+ const {error}=await client.storage.from(POSTER_BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error;
+ const {data}=client.storage.from(POSTER_BUCKET).getPublicUrl(path);
+ return data.publicUrl;
+}
+$("mediaForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const title=$("title").value.trim();
+ const price=Number($("price").value||0);
+ if(!title){message($("formMessage"),"Title is required.","error");return;}
+ if(!Number.isFinite(price)||price<0){message($("formMessage"),"Enter a valid price.","error");return;}
+ const btn=$("saveItemBtn");btn.disabled=true;btn.textContent="Saving...";
+ try{
+  const poster_url=await uploadPoster($("posterFile").files[0]);
+  const payload={
+   title,creator:$("creator").value.trim()||null,description:$("description").value.trim()||null,
+   category:$("category").value,price,currency:$("currency").value,
+   poster_url,media_url:$("mediaUrl").value.trim()||null,status:$("status").value,
+   updated_at:new Date().toISOString()
+  };
+  const id=$("itemId").value;
+  const result=id
+   ? await client.from("media_items").update(payload).eq("id",id)
+   : await client.from("media_items").insert(payload);
+  if(result.error)throw result.error;
+  message($("formMessage"),"Saved successfully.","success");
+  await loadMedia();
+  setTimeout(closeForm,700);
+ }catch(err){message($("formMessage"),err.message||"Could not save media.","error");}
+ finally{btn.disabled=false;btn.textContent=$("itemId").value?"Update media":"Save media";}
+});
+
+async function loadMedia(){
+ $("mediaList").innerHTML='<div class="empty">Loading catalogue...</div>';
+ const {data,error}=await client.from("media_items").select("*").order("created_at",{ascending:false});
+ if(error){$("mediaList").innerHTML=`<div class="empty">Could not load items: ${safe(error.message)}</div>`;return;}
+ mediaRows=data||[];
+ $("totalCount").textContent=mediaRows.length;
+ $("publishedCount").textContent=mediaRows.filter(x=>x.status==="published").length;
+ $("draftCount").textContent=mediaRows.filter(x=>x.status==="draft").length;
+ $("movieCount").textContent=mediaRows.filter(x=>x.category==="movie"||x.category==="dj_clip").length;
+ renderMedia();
+}
+function renderMedia(){
+ const term=$("filterSearch").value.trim().toLowerCase();
+ const cat=$("filterCategory").value,status=$("filterStatus").value;
+ const rows=mediaRows.filter(x=>(!term||x.title.toLowerCase().includes(term))&&(!cat||x.category===cat)&&(!status||x.status===status));
+ if(!rows.length){$("mediaList").innerHTML='<div class="empty">No media items found. Use “Add media” to create the first item.</div>';return;}
+ $("mediaList").innerHTML=`<table><thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${safe(x.title)}</b><div class="hint">${safe(x.creator||"")}</div></td><td>${x.category==="movie"?"Movie":"DJ Clip"}</td><td>${safe(x.currency)} ${Number(x.price||0).toLocaleString()}</td><td><span class="status ${safe(x.status)}">${safe(x.status)}</span></td><td><div class="rowactions"><button data-edit="${safe(x.id)}">Edit</button><button class="danger" data-delete="${safe(x.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table>`;
+ document.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editItem(b.dataset.edit)));
+ document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteItem(b.dataset.delete)));
+}
+function editItem(id){
+ const x=mediaRows.find(r=>r.id===id);if(!x)return;
+ $("itemId").value=x.id;$("title").value=x.title||"";$("creator").value=x.creator||"";
+ $("description").value=x.description||"";$("category").value=x.category;$("price").value=x.price||0;
+ $("currency").value=x.currency||"TZS";$("status").value=x.status||"draft";
+ $("mediaUrl").value=x.media_url||"";existingPosterUrl=x.poster_url||"";
+ $("currentPoster").textContent=existingPosterUrl?"Current poster is saved. Upload another image to replace it.":"No poster uploaded.";
+ if(existingPosterUrl){$("posterPreview").src=existingPosterUrl;$("posterPreview").classList.remove("hidden");}
+ $("formTitle").textContent="Edit media";$("saveItemBtn").textContent="Update media";
+ $("mediaFormWrap").classList.remove("hidden");$("mediaFormWrap").scrollIntoView({behavior:"smooth"});
+}
+async function deleteItem(id){
+ const item=mediaRows.find(x=>x.id===id);if(!item)return;
+ if(!confirm(`Delete "${item.title}"? This cannot be undone.`))return;
+ const {error}=await client.from("media_items").delete().eq("id",id);
+ if(error){alert("Delete failed: "+error.message);return;}
+ await loadMedia();
+}
+["filterSearch","filterCategory","filterStatus"].forEach(id=>$(id).addEventListener("input",renderMedia));
+</script>
+</body>
+   </html>
