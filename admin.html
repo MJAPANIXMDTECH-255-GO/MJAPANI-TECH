@@ -75,6 +75,7 @@ th{color:var(--accent);font-weight:800}
 .poster-preview{max-width:100px;max-height:130px;object-fit:cover;border-radius:7px;border:1px solid #444}
 .footer{text-align:center;color:#7d8796;font-size:11px;padding:22px}
 .settings{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.settings select{background:#090d14;color:white;border:1px solid #465064;border-radius:8px;padding:8px}
+#languageSelect{border-color:var(--accent);font-weight:700}
 .menu-toggle{display:none}
 .sidebar-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
 .sidebar{position:sticky;top:76px;background:rgba(13,17,25,.82);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px}
@@ -82,7 +83,7 @@ th{color:var(--accent);font-weight:800}
 .navbtn.active{background:color-mix(in srgb,var(--accent),transparent 88%);border-color:color-mix(in srgb,var(--accent),transparent 60%);color:var(--accent)}
 .content{min-width:0}
 @media(max-width:850px){.sidebar-layout{grid-template-columns:1fr}.sidebar{position:static;display:none}.sidebar.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.menu-toggle{display:inline-block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){header{padding:10px 12px}.brand{font-size:15px}main{padding:10px}.panel{padding:14px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.modulegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar.open{grid-template-columns:1fr 1fr}.topright{gap:5px}.topright button{padding:8px}.settings{width:100%}}
+@media(max-width:600px){#languageSelect{max-width:105px;padding:7px;font-size:12px}header{padding:10px 12px}.brand{font-size:15px}main{padding:10px}.panel{padding:14px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.modulegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar.open{grid-template-columns:1fr 1fr}.topright{gap:5px}.topright button{padding:8px}.settings{width:100%}}
 @media(max-width:390px){.grid{gap:8px}.stat{padding:11px}.stat b{font-size:22px}.modulegrid{grid-template-columns:1fr 1fr}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -95,6 +96,10 @@ th{color:var(--accent);font-weight:800}
  </div>
  <div class="topright">
   <div class="settings">
+   <select id="languageSelect" aria-label="Choose language" title="Choose language">
+    <option value="en">English</option>
+    <option value="sw">Kiswahili</option>
+   </select>
    <select id="accentSelect" aria-label="Choose accent colour">
     <option value="gold">Gold</option><option value="blue">Electric Blue</option><option value="purple">Purple</option><option value="green">Emerald Green</option><option value="red">Red</option><option value="white">White</option>
    </select>
@@ -206,6 +211,192 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_22HBXv3at1QJl1L1i-eIVQ_KfHm9dTZ
 const POSTER_BUCKET = "movie-posters";
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
+
+// English / Kiswahili interface. This changes visible interface text only;
+// it does not change database values, user content, or Supabase records.
+const translations = {
+ "SUPER ADMIN":"MSIMAMIZI MKUU",
+ "Secure access to MJAPANI TECH management.":"Ingia kwa usalama kusimamia MJAPANI TECH.",
+ "Admin email":"Barua pepe ya msimamizi",
+ "Password":"Nenosiri",
+ "Sign in":"Ingia",
+ "This login is separate from the public MJAPANI TECH homepage. Never share your password.":"Ukurasa huu wa kuingia ni tofauti na ukurasa mkuu wa MJAPANI TECH. Usishiriki nenosiri lako.",
+ "Welcome to Super Admin":"Karibu kwenye Usimamizi Mkuu",
+ "MJAPANI TECH CONTROL":"USIMAMIZI WA MJAPANI TECH",
+ "Your account is checked against the Supabase":"Akaunti yako inathibitishwa kupitia jedwali la Supabase",
+ "table. Database security policies must also enforce Owner/Admin permissions; hiding buttons in this page alone is not security.":"Jedwali. Kanuni za usalama za hifadhidata pia lazima zidhibiti ruhusa za Mmiliki/Msimamizi; kuficha vitufe hapa pekee si usalama.",
+ "OWNER":"MMILIKI",
+ "ADMIN":"MSIMAMIZI",
+ "Logout":"Toka",
+ "Gold":"Dhahabu",
+ "Electric Blue":"Bluu ya Umeme",
+ "Purple":"Zambarau",
+ "Emerald Green":"Kijani cha Zumaridi",
+ "Red":"Nyekundu",
+ "White":"Nyeupe",
+ "Choose accent colour":"Chagua rangi kuu",
+ "Choose language":"Chagua lugha",
+ "Toggle light and dark mode":"Badilisha mwonekano wa mwanga/giza",
+ "☼ Theme":"☼ Mandhari",
+ "☾ Dark":"☾ Giza",
+ "▦ Dashboard":"▦ Dashibodi",
+ "▣ Movies & DJ Clips":"▣ Filamu na Klipu za DJ",
+ "♙ Users Management":"♙ Usimamizi wa Watumiaji",
+ "♛ Admin Management":"♛ Usimamizi wa Wasimamizi",
+ "▤ Advertisements":"▤ Matangazo",
+ "◈ Payments":"◈ Malipo",
+ "✉ Support Tickets":"✉ Maombi ya Msaada",
+ "✎ Website Content":"✎ Maudhui ya Tovuti",
+ "⌑ Security & Logs":"⌑ Usalama na Kumbukumbu",
+ "⚙ Settings":"⚙ Mipangilio",
+ "Dashboard Overview":"Muhtasari wa Dashibodi",
+ "↻ Refresh":"↻ Onyesha Upya",
+ "Total media items":"Jumla ya maudhui",
+ "Published":"Yaliyochapishwa",
+ "Drafts":"Rasimu",
+ "Movies & DJ Clips":"Filamu na Klipu za DJ",
+ "Platform status":"Hali ya Mfumo",
+ "Your admin access is active. Media catalogue is connected to the existing Supabase project. Other management areas will be connected in safe phases.":"Ruhusa yako ya usimamizi inafanya kazi. Orodha ya maudhui imeunganishwa na mradi uliopo wa Supabase. Sehemu nyingine zitaunganishwa kwa hatua salama.",
+ "Owner account:":"Akaunti ya mmiliki:",
+ "Current role:":"Cheo cha sasa:",
+ "Media Catalogue Management":"Usimamizi wa Orodha ya Maudhui",
+ "+ Add media":"+ Ongeza maudhui",
+ "Create a movie or DJ clip, upload its poster, then save it as Draft or Published.":"Tengeneza filamu au klipu ya DJ, pakia picha yake, kisha ihifadhi kama Rasimu au Iliyochapishwa.",
+ "Add media":"Ongeza maudhui",
+ "Close":"Funga",
+ "Title *":"Jina *",
+ "Creator / DJ / Studio":"Mtayarishaji / DJ / Studio",
+ "Category *":"Aina *",
+ "Movie":"Filamu",
+ "DJ Clip":"Klipu ya DJ",
+ "Price":"Bei",
+ "Currency":"Sarafu",
+ "Publication status":"Hali ya uchapishaji",
+ "Draft":"Rasimu",
+ "Description":"Maelezo",
+ "Poster image":"Picha ya jalada",
+ "JPG, PNG or WebP. Maximum 5 MB.":"JPG, PNG au WebP. Ukubwa usiozidi MB 5.",
+ "Media / viewing URL (optional)":"Kiungo cha maudhui / kutazama (si lazima)",
+ "Only add content you own or are authorised to distribute.":"Ongeza tu maudhui unayomiliki au uliyopewa ruhusa kuyasambaza.",
+ "Save media":"Hifadhi maudhui",
+ "Cancel":"Ghairi",
+ "All categories":"Aina zote",
+ "Movies":"Filamu",
+ "DJ Clips":"Klipu za DJ",
+ "All statuses":"Hali zote",
+ "Loading catalogue...":"Inapakia orodha ya maudhui...",
+ "Users Management":"Usimamizi wa Watumiaji",
+ "Not connected yet. We will first inspect the existing":"Bado haijaunganishwa. Kwanza tutakagua jedwali lililopo",
+ "table and its Row Level Security policies before adding user actions. No user accounts can be deleted from this placeholder.":"na sera zake za usalama kabla ya kuongeza vitendo vya watumiaji. Hakuna akaunti itakayofutwa kupitia sehemu hii ya maandalizi.",
+ "Users management — secure database setup required.":"Usimamizi wa watumiaji — unahitaji maandalizi salama ya hifadhidata.",
+ "Admin Management":"Usimamizi wa Wasimamizi",
+ "Owner-only area. Admin creation, role changes and removal require verified Owner-only database policies and server-side checks.":"Sehemu ya mmiliki pekee. Kuongeza wasimamizi, kubadilisha vyeo au kuwaondoa kunahitaji sera za hifadhidata na ukaguzi wa seva unaomruhusu mmiliki pekee.",
+ "Admin management — secure Owner-only backend setup required.":"Usimamizi wa wasimamizi — unahitaji mfumo salama wa nyuma unaodhibitiwa na mmiliki pekee.",
+ "Advertisements":"Matangazo",
+ "The existing":"Jedwali lililopo",
+ "table will be connected after we inspect its columns and approval/payment rules.":"litaunganishwa baada ya kukagua safu zake na taratibu za idhini/malipo.",
+ "Advertisement requests — integration pending.":"Maombi ya matangazo — muunganisho unasubiri.",
+ "Payments":"Malipo",
+ "The existing payment_orders table will be connected after checking its schema and safe approval workflow. No payment status is changed here yet.":"Jedwali la payment_orders litaunganishwa baada ya kukagua muundo wake na utaratibu salama wa idhini. Hali ya malipo haibadilishwi hapa kwa sasa.",
+ "Payments — integration pending.":"Malipo — muunganisho unasubiri.",
+ "Support Tickets":"Maombi ya Msaada",
+ "Support ticket database and reply workflow are not connected yet.":"Hifadhidata ya maombi ya msaada na mfumo wa majibu bado haujaunganishwa.",
+ "Website Content":"Maudhui ya Tovuti",
+ "Homepage text, banners and platform content controls are planned for a later phase.":"Udhibiti wa maandishi ya ukurasa mkuu, mabango na maudhui ya mfumo umepangwa kwa hatua zijazo.",
+ "Security & Activity Logs":"Usalama na Kumbukumbu za Matukio",
+ "This page does not claim to provide audit logging yet. We will add a protected activity log table and server-side recording before displaying security events.":"Ukurasa huu bado hauna mfumo wa kumbukumbu za ukaguzi. Tutaongeza jedwali lililolindwa na rekodi za seva kabla ya kuonyesha matukio ya usalama.",
+ "Security event log — setup required.":"Kumbukumbu za matukio ya usalama — maandalizi yanahitajika.",
+ "Panel Settings":"Mipangilio ya Paneli",
+ "Choose the panel accent colour using the selector in the top bar. Use Theme to switch appearance.":"Chagua rangi kuu ya paneli kupitia sehemu ya juu. Tumia Mandhari kubadilisha mwonekano.",
+ "These settings affect only this browser view. They do not change public website settings or database configuration.":"Mipangilio hii inaathiri mwonekano wa kivinjari hiki pekee. Haibadilishi mipangilio ya tovuti ya umma au hifadhidata.",
+ "MJAPANI TECH · Secure Administration":"MJAPANI TECH · Usimamizi Salama",
+ "Enter your email and password.":"Weka barua pepe na nenosiri lako.",
+ "Checking account...":"Inakagua akaunti...",
+ "Signing in...":"Inaingia...",
+ "This account is not authorised as a MJAPANI TECH admin.":"Akaunti hii haijaidhinishwa kuwa msimamizi wa MJAPANI TECH.",
+ "Restricted: only the Owner may manage administrator accounts. This module remains locked until Owner-only database policies are installed.":"Imewekewa kizuizi: mmiliki pekee ndiye anayeruhusiwa kusimamia akaunti za wasimamizi. Sehemu hii imefungwa hadi sera salama za mmiliki ziwekwe.",
+ "Add media":"Ongeza maudhui",
+ "Saving...":"Inahifadhi...",
+ "Title is required.":"Jina linahitajika.",
+ "Enter a valid price.":"Weka bei sahihi.",
+ "Saved successfully.":"Imehifadhiwa kikamilifu.",
+ "Could not save media.":"Imeshindikana kuhifadhi maudhui.",
+ "Poster is larger than 5 MB.":"Picha ya jalada imezidi MB 5.",
+ "Choose a JPG, PNG or WebP image.":"Chagua picha ya JPG, PNG au WebP.",
+ "Current poster is saved. Upload another image to replace it.":"Picha ya sasa imehifadhiwa. Pakia picha nyingine ili kuibadilisha.",
+ "No poster uploaded.":"Hakuna picha ya jalada iliyopakiwa.",
+ "Edit media":"Hariri maudhui",
+ "Update media":"Sasisha maudhui",
+ "Search title...":"Tafuta jina...",
+ "No media items found. Use “Add media” to create the first item.":"Hakuna maudhui yaliyopatikana. Tumia “Ongeza maudhui” kuunda la kwanza.",
+ "Title":"Jina",
+ "Category":"Aina",
+ "Status":"Hali",
+ "Actions":"Vitendo",
+ "Edit":"Hariri",
+ "Delete":"Futa",
+ "Delete failed: ":"Imeshindikana kufuta: ",
+ "Could not load items: ":"Imeshindikana kupakia maudhui: ",
+ "This cannot be undone.":"Kitendo hiki hakiwezi kutenduliwa.",
+ "Current poster is saved. Upload another image to replace it.":"Picha ya sasa imehifadhiwa. Pakia nyingine ili kuibadilisha."
+};
+
+const attributeTranslations = {
+ "you@example.com":"mfano@barua.com",
+ "Your password":"Nenosiri lako",
+ "Search title...":"Tafuta jina...",
+ "Choose accent colour":"Chagua rangi kuu",
+ "Choose language":"Chagua lugha",
+ "Toggle light and dark mode":"Badilisha mwonekano wa mwanga/giza",
+ "Poster preview":"Muonekano wa picha ya jalada"
+};
+
+function applyLanguage(lang) {
+ const sw = lang === "sw";
+ document.documentElement.lang = sw ? "sw" : "en";
+ document.title = sw ? "MJAPANI TECH | Usimamizi Mkuu" : "MJAPANI TECH | Super Admin";
+ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+ let node;
+ while ((node = walker.nextNode())) {
+  if (node.parentElement && ["SCRIPT","STYLE"].includes(node.parentElement.tagName)) continue;
+  const original = node.nodeValue;
+  const trimmed = original.trim();
+  if (!trimmed) continue;
+  const translated = sw ? translations[trimmed] : Object.keys(translations).find(k => translations[k] === trimmed);
+  if (translated) node.nodeValue = original.replace(trimmed, translated);
+ }
+ document.querySelectorAll("input,textarea,select,button,img").forEach(el => {
+  ["placeholder","title","aria-label"].forEach(attr => {
+   const value = el.getAttribute(attr);
+   if (!value) return;
+   if (sw && attributeTranslations[value]) el.setAttribute(attr, attributeTranslations[value]);
+   if (!sw) {
+    const english = Object.keys(attributeTranslations).find(k => attributeTranslations[k] === value);
+    if (english) el.setAttribute(attr, english);
+   }
+  });
+ });
+ // Keep the selector itself in the language the visitor selected.
+ $("languageSelect").value = sw ? "sw" : "en";
+ localStorage.setItem("mjapani-admin-language", sw ? "sw" : "en");
+}
+$("languageSelect").addEventListener("change", e => applyLanguage(e.target.value));
+const savedAdminLanguage = localStorage.getItem("mjapani-admin-language") || "en";
+applyLanguage(savedAdminLanguage);
+const languageObserver = new MutationObserver(() => {
+ if (localStorage.getItem("mjapani-admin-language") === "sw") {
+  // Translate newly-rendered messages, catalogue rows and dynamic buttons.
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+   if (n.parentElement && ["SCRIPT","STYLE"].includes(n.parentElement.tagName)) continue;
+   const t = n.nodeValue, key = t.trim();
+   if (key && translations[key]) n.nodeValue = t.replace(key, translations[key]);
+  }
+ }
+});
+languageObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+
 let currentUser=null, currentRole=null, mediaRows=[], existingPosterUrl="";
 
 function message(el,text,kind="hint"){el.textContent=text;el.className=kind}
