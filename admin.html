@@ -172,7 +172,14 @@ th{color:var(--accent);font-weight:800}
         <div class="field"><label for="status">Publication status</label><select id="status"><option value="draft">Draft</option><option value="published">Published</option></select></div>
         <div class="field wide"><label for="description">Description</label><textarea id="description" maxlength="2000"></textarea></div>
         <div class="field"><label for="posterFile">Poster image</label><input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">JPG, PNG or WebP. Maximum 5 MB.</span></div>
-        <div class="field"><label for="mediaUrl">Media / viewing URL (optional)</label><input id="mediaUrl" type="url" placeholder="https://..."><span class="hint">Only add content you own or are authorised to distribute.</span></div>
+        <div class="field wide">
+         <label for="mediaFile">Video / DJ clip kutoka kwenye simu</label>
+         <input id="mediaFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,.mp4,.mov,.webm,.mkv">
+         <span class="hint">Chagua video kwenye simu. MP4, MOV, WebM au MKV. Ukubwa wa juu: 200 MB.</span>
+         <div id="mediaFileInfo" class="hint">Hakuna video mpya iliyochaguliwa.</div>
+         <div id="currentMedia" class="hint"></div>
+         <input id="mediaUrl" type="hidden">
+        </div>
         <div class="field wide"><img id="posterPreview" class="poster-preview hidden" alt="Poster preview"><div id="currentPoster" class="hint"></div></div>
        </div>
        <div class="actions"><button class="primary" type="submit" id="saveItemBtn">Save media</button><button type="button" id="cancelFormBtn2">Cancel</button></div>
@@ -208,7 +215,7 @@ th{color:var(--accent);font-weight:800}
 // Publishable key is intended for browser use. NEVER put a service_role/secret key here.
 const SUPABASE_URL = "https://dqrgsngfvvhfsjfukdhw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_22HBXv3at1QJl1L1i-eIVQ_KfHm9dTZ";
-const POSTER_BUCKET = "movie-posters";
+const POSTER_BUCKET = "movie-posters";\nconst MEDIA_BUCKET = "media-files";\nconst MAX_MEDIA_BYTES = 200 * 1024 * 1024;
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 
@@ -473,7 +480,7 @@ $("refreshBtn").addEventListener("click",loadMedia);
 
 function resetForm(){
  $("mediaForm").reset();$("itemId").value="";$("price").value="0";$("status").value="draft";
- $("posterPreview").classList.add("hidden");$("posterPreview").src="";$("currentPoster").textContent="";
+ $("posterPreview").classList.add("hidden");$("posterPreview").src="";$("currentPoster").textContent="";\n $("mediaFile").value="";$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";$("currentMedia").textContent="";$("mediaUrl").value="";
  $("formTitle").textContent="Add media";$("saveItemBtn").textContent="Save media";existingPosterUrl="";
  message($("formMessage"),"");
 }
@@ -486,6 +493,33 @@ $("posterFile").addEventListener("change",()=>{
  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){message($("formMessage"),"Choose a JPG, PNG or WebP image.","error");$("posterFile").value="";return}
  $("posterPreview").src=URL.createObjectURL(file);$("posterPreview").classList.remove("hidden");
 });
+$("mediaFile").addEventListener("change",()=>{
+ const file=$("mediaFile").files[0];
+ if(!file){$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";return}
+ const allowed=["video/mp4","video/quicktime","video/webm","video/x-matroska","application/octet-stream"];
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+ if(file.size>MAX_MEDIA_BYTES){
+  message($("formMessage"),"Video imezidi kikomo cha MB 200.","error");
+  $("mediaFile").value="";$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";return;
+ }
+ if(!(allowed.includes(file.type)||["mp4","mov","webm","mkv"].includes(ext))){
+  message($("formMessage"),"Chagua video ya MP4, MOV, WebM au MKV.","error");
+  $("mediaFile").value="";$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";return;
+ }
+ const size=(file.size/1024/1024).toFixed(1);
+ $("mediaFileInfo").textContent=`Video iliyochaguliwa: ${file.name} (${size} MB)`;
+ message($("formMessage"),"Video iko tayari kupakiwa.","success");
+});
+async function uploadMedia(file){
+ if(!file)return $("mediaUrl").value.trim()||null;
+ const ext=(file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp4";
+ const path=`videos/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+ const {error}=await client.storage.from(MEDIA_BUCKET).upload(path,file,{
+  upsert:false,contentType:file.type||"application/octet-stream"
+ });
+ if(error)throw error;
+ return client.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
+}
 async function uploadPoster(file){
  if(!file)return existingPosterUrl||null;
  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
@@ -501,10 +535,10 @@ $("mediaForm").addEventListener("submit",async e=>{
  if(!Number.isFinite(price)||price<0){message($("formMessage"),"Enter a valid price.","error");return}
  const btn=$("saveItemBtn");btn.disabled=true;btn.textContent="Saving...";
  try{
-  const poster_url=await uploadPoster($("posterFile").files[0]);
+  const poster_url=await uploadPoster($("posterFile").files[0]);\n  const media_url=await uploadMedia($("mediaFile").files[0]);
   const payload={title,creator:$("creator").value.trim()||null,description:$("description").value.trim()||null,
    category:$("category").value,price,currency:$("currency").value,poster_url,
-   media_url:$("mediaUrl").value.trim()||null,status:$("status").value,updated_at:new Date().toISOString()};
+   media_url,status:$("status").value,updated_at:new Date().toISOString()};
   const id=$("itemId").value;
   const result=id?await client.from("media_items").update(payload).eq("id",id):await client.from("media_items").insert(payload);
   if(result.error)throw result.error;
@@ -535,7 +569,7 @@ function editItem(id){
  const x=mediaRows.find(r=>String(r.id)===String(id));if(!x)return;
  $("itemId").value=x.id;$("title").value=x.title||"";$("creator").value=x.creator||"";
  $("description").value=x.description||"";$("category").value=x.category||"movie";$("price").value=x.price??0;
- $("currency").value=x.currency||"TZS";$("status").value=x.status||"draft";$("mediaUrl").value=x.media_url||"";
+ $("currency").value=x.currency||"TZS";$("status").value=x.status||"draft";$("mediaUrl").value=x.media_url||"";\n $("mediaFile").value="";$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";$("currentMedia").textContent=x.media_url?"Video ya sasa imehifadhiwa. Ukichagua nyingine, itabadilishwa.":"Hakuna video iliyohifadhiwa.";
  existingPosterUrl=x.poster_url||"";$("currentPoster").textContent=existingPosterUrl?"Current poster is saved. Upload another image to replace it.":"No poster uploaded.";
  if(existingPosterUrl){$("posterPreview").src=existingPosterUrl;$("posterPreview").classList.remove("hidden")}
  else{$("posterPreview").classList.add("hidden")}
