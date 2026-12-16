@@ -38,6 +38,9 @@ footer{border-top:1px solid #292929;padding:25px 10px;text-align:center;color:#8
 .modal-box{background:#151515;border:1px solid #6b5427;border-radius:13px;max-width:480px;width:100%;padding:22px;position:relative}
 .modal-close{position:absolute;right:12px;top:8px;background:none;border:0;color:#fff;font-size:25px;cursor:pointer}.empty{color:#aaa;padding:22px;text-align:center;border:1px dashed #49402d;border-radius:10px;grid-column:1/-1}
 .hidden{display:none!important}
+.page-view{display:none;animation:pageIn .24s ease both}.page-view.active{display:block}@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.service-card{cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}.service-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.back-home{display:inline-flex;align-items:center;gap:7px;color:var(--gold);font-size:13px;margin-bottom:12px}
 @media(max-width:800px){.layout{display:block}.sidebar{display:none;position:fixed;z-index:30;top:58px;left:0;height:calc(100vh - 58px);width:275px;box-shadow:10px 0 30px #000}.sidebar.open{display:block}.main{padding:15px}.hero{padding:38px 16px}.section{margin:28px 0}}
 @media(max-width:420px){.brand{font-size:17px}.direct{display:none}.language{max-width:125px}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.card h3{font-size:15px}}
 </style>
@@ -61,6 +64,14 @@ footer{border-top:1px solid #292929;padding:25px 10px;text-align:center;color:#8
   <a href="#quick" onclick="closeMenu()" data-i18n="quick">⚡ Quick Access</a>
   <a href="#services" onclick="closeMenu()" data-i18n="allServices">✦ All Services</a>
   <a href="#ai" onclick="closeMenu()" data-i18n="aiCenter">AI Center</a>
+  <a href="#cyber" onclick="closeMenu()" data-i18n="cyber">Cyber Shield</a>
+  <a href="#developer" onclick="closeMenu()" data-i18n="developer">Developer Hub</a>
+  <a href="#marketplace" onclick="closeMenu()" data-i18n="marketplace">Marketplace</a>
+  <a href="#education" onclick="closeMenu()" data-i18n="education">Education</a>
+  <a href="#entertainment" onclick="closeMenu()" data-i18n="entertainment">Entertainment</a>
+  <a href="#business" onclick="closeMenu()" data-i18n="business">Business Center</a>
+  <a href="#hosting" onclick="closeMenu()" data-i18n="hosting">Hosting Center</a>
+  <a href="#community" onclick="closeMenu()" data-i18n="community">Community</a>
   <a href="#movies" onclick="closeMenu()" data-i18n="movies">Movies & DJ Clips</a>
   <a href="#advertise" onclick="closeMenu()" data-i18n="advertise">Advertise a Channel</a>
   <a href="#trending" onclick="closeMenu()" data-i18n="trending">Trending Videos</a>
@@ -70,54 +81,84 @@ footer{border-top:1px solid #292929;padding:25px 10px;text-align:center;color:#8
  <nav class="nav"><a href="#future" onclick="closeMenu()" data-i18n="future">Coming Later</a></nav>
 </aside>
 <main class="main">
+<div class="page-view active" data-page="home" id="page-home">
 <section class="hero" id="home"><div class="eyebrow" data-i18n="futureDigital">THE FUTURE IS DIGITAL</div><h1><span data-i18n="welcome">WELCOME TO</span><br>MJAPANI <span>TECH</span></h1><p data-i18n="heroDesc">A global digital ecosystem powered by technology, artificial intelligence, innovation and creativity.</p><a class="primary-btn" href="#services" data-i18n="explore">Explore Platform →</a></section>
 
 <section class="section" id="quick"><div class="section-head"><div><h2 data-i18n="quickTitle">⚡ Quick Access</h2><p class="section-sub" data-i18n="quickDesc">Jump directly to the most-used areas of MJAPANI TECH.</p></div></div>
 <div class="grid quick-grid">
  <article class="card"><div class="symbol">✦</div><h3 data-i18n="aiCenter">AI Center</h3><p data-i18n="aiDesc">AI tools & assistants</p><a class="card-link" href="#ai" data-i18n="openSection">Open section →</a></article>
  <article class="card"><div class="symbol">🎬</div><h3 data-i18n="movies">Movies & Clips</h3><p data-i18n="moviesDesc">Movies and DJ weekly clips</p><a class="card-link" href="#movies" data-i18n="openSection">Open section →</a></article>
- <article class="card"><div class="symbol">🛡</div><h3 data-i18n="cyber">Cyber Shield</h3><p data-i18n="cyberDesc">Learn, protect and defend</p><a class="card-link" href="#services" data-i18n="openSection">Open section →</a></article>
+ <article class="card"><div class="symbol">🛡</div><h3 data-i18n="cyber">Cyber Shield</h3><p data-i18n="cyberDesc">Learn, protect and defend</p><a class="card-link" href="#cyber" data-i18n="openSection">Open section →</a></article>
  <article class="card"><div class="symbol">💬</div><h3 data-i18n="support">Support Center</h3><p data-i18n="supportDesc">Help and customer support</p><a class="card-link" href="#support" data-i18n="openSection">Open section →</a></article>
 </div></section>
 
 <section class="section" id="services"><div class="section-head"><div><h2 data-i18n="servicesTitle">✦ All Services</h2><p class="section-sub" data-i18n="servicesDesc">Explore the MJAPANI TECH digital ecosystem.</p></div></div>
 <input class="searchbar" id="serviceSearch" type="search" placeholder="Search services..." data-i18n-placeholder="searchPlaceholder" oninput="searchServices()">
 <div class="grid" id="serviceGrid" style="margin-top:14px">
- <article class="card service-card" data-search="ai center artificial intelligence tools assistants"><div class="symbol">✦</div><h3 data-i18n="aiCenter">AI Center</h3><p data-i18n="aiDesc">AI tools & assistants</p></article>
- <article class="card service-card" data-search="cyber shield cybersecurity protection"><div class="symbol">🛡</div><h3 data-i18n="cyber">Cyber Shield</h3><p data-i18n="cyberDesc">Learn, protect and defend</p></article>
- <article class="card service-card" data-search="developer hub website coding"><div class="symbol">⌘</div><h3 data-i18n="developer">Developer Hub</h3><p data-i18n="developerDesc">Build websites and digital projects</p></article>
- <article class="card service-card" data-search="marketplace digital products"><div class="symbol">◇</div><h3 data-i18n="marketplace">Marketplace</h3><p data-i18n="marketplaceDesc">Discover digital products and services</p></article>
- <article class="card service-card" data-search="education learning training"><div class="symbol">▤</div><h3 data-i18n="education">Education</h3><p data-i18n="educationDesc">Learning resources and training</p></article>
- <article class="card service-card" data-search="entertainment music videos"><div class="symbol">♫</div><h3 data-i18n="entertainment">Entertainment</h3><p data-i18n="entertainmentDesc">Music and digital entertainment</p></article>
- <article class="card service-card" data-search="business center"><div class="symbol">▣</div><h3 data-i18n="business">Business Center</h3><p data-i18n="businessDesc">Digital tools for business growth</p></article>
- <article class="card service-card" data-search="hosting deployment domain"><div class="symbol">☁</div><h3 data-i18n="hosting">Hosting Center</h3><p data-i18n="hostingDesc">Hosting and deployment services</p></article>
- <article class="card service-card" data-search="community network"><div class="symbol">◎</div><h3 data-i18n="community">Community</h3><p data-i18n="communityDesc">Connect and share ideas</p></article>
- <article class="card service-card" data-search="support help contact"><div class="symbol">◉</div><h3 data-i18n="support">Support Center</h3><p data-i18n="supportDesc">Help and customer support</p></article>
+ <article class="card service-card" data-search="ai center artificial intelligence tools assistants" onclick="navigatePage('ai')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">✦</div><h3 data-i18n="aiCenter">AI Center</h3><p data-i18n="aiDesc">AI tools & assistants</p></article>
+ <article class="card service-card" data-search="cyber shield cybersecurity protection" onclick="navigatePage('cyber')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">🛡</div><h3 data-i18n="cyber">Cyber Shield</h3><p data-i18n="cyberDesc">Learn, protect and defend</p></article>
+ <article class="card service-card" data-search="developer hub website coding" onclick="navigatePage('developer')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">⌘</div><h3 data-i18n="developer">Developer Hub</h3><p data-i18n="developerDesc">Build websites and digital projects</p></article>
+ <article class="card service-card" data-search="marketplace digital products" onclick="navigatePage('marketplace')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">◇</div><h3 data-i18n="marketplace">Marketplace</h3><p data-i18n="marketplaceDesc">Discover digital products and services</p></article>
+ <article class="card service-card" data-search="education learning training" onclick="navigatePage('education')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">▤</div><h3 data-i18n="education">Education</h3><p data-i18n="educationDesc">Learning resources and training</p></article>
+ <article class="card service-card" data-search="entertainment music videos" onclick="navigatePage('entertainment')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">♫</div><h3 data-i18n="entertainment">Entertainment</h3><p data-i18n="entertainmentDesc">Music and digital entertainment</p></article>
+ <article class="card service-card" data-search="business center" onclick="navigatePage('business')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">▣</div><h3 data-i18n="business">Business Center</h3><p data-i18n="businessDesc">Digital tools for business growth</p></article>
+ <article class="card service-card" data-search="hosting deployment domain" onclick="navigatePage('hosting')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">☁</div><h3 data-i18n="hosting">Hosting Center</h3><p data-i18n="hostingDesc">Hosting and deployment services</p></article>
+ <article class="card service-card" data-search="community network" onclick="navigatePage('community')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">◎</div><h3 data-i18n="community">Community</h3><p data-i18n="communityDesc">Connect and share ideas</p></article>
+ <article class="card service-card" data-search="support help contact" onclick="navigatePage('support')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><div class="symbol">◉</div><h3 data-i18n="support">Support Center</h3><p data-i18n="supportDesc">Help and customer support</p></article>
 </div><p class="note hidden" id="noServices" data-i18n="noResults">No matching services found.</p></section>
 
+</div>
+
+<div class="page-view" data-page="ai" id="page-ai"><a class="back-home" href="#home">← Home</a>
 <section class="section" id="ai"><div class="section-head"><div><h2 data-i18n="aiTitle">✦ AI Center</h2><p class="section-sub" data-i18n="aiSectionDesc">Explore artificial intelligence tools and assistants.</p></div></div>
 <div class="grid"><article class="card"><div class="symbol">✧</div><h3 data-i18n="aiAssistant">AI Assistant</h3><p data-i18n="aiComing">AI assistant integration is planned for a future update.</p></article><article class="card"><div class="symbol">⌁</div><h3 data-i18n="aiTools">AI Tools</h3><p data-i18n="aiToolsDesc">A collection of useful AI tools will appear here.</p></article></div></section>
 
+</div>
+
+<div class="page-view" data-page="movies" id="page-movies"><a class="back-home" href="#home">← Home</a>
 <section class="section" id="movies"><div class="section-head"><div><h2 data-i18n="moviesTitle">🎬 Movies & DJ Clips Store</h2><p class="section-sub" data-i18n="moviesIntro">Browse movies and weekly DJ clips available on the platform.</p></div></div>
 <div class="toolbar"><input id="movieSearch" type="search" placeholder="Search movies or clips..." data-i18n-placeholder="movieSearch" oninput="filterMovies()">
 <select id="movieCategory" onchange="filterMovies()" aria-label="Filter category"><option value="all" data-i18n="allCategories">All categories</option><option value="movie" data-i18n="moviesOnly">Movies</option><option value="dj_clip" data-i18n="djClips">DJ Clips</option></select></div>
 <div class="grid" id="movieGrid"><div class="empty" id="movieLoading">Loading published movies and DJ clips...</div></div>
 <div class="notice" data-i18n="movieNotice">Only officially published items appear here. Download access may require payment review and approval.</div></section>
 
+</div>
+
+<div class="page-view" data-page="advertise" id="page-advertise"><a class="back-home" href="#home">← Home</a>
 <section class="section" id="advertise"><div class="section-head"><div><h2 data-i18n="advertiseTitle">📢 Advertise a Channel</h2><p class="section-sub" data-i18n="advertiseDesc">Submit your channel for review and promotion.</p></div></div>
 <div class="card"><h3 data-i18n="advertisePrice">Promotion fee: TSh 2,000</h3><form class="form" onsubmit="submitAd(event)">
 <input id="channelName" required placeholder="Channel name" data-i18n-placeholder="channelName"><input id="phone" required type="tel" placeholder="Your phone number" data-i18n-placeholder="phone"><input id="channelLink" required type="url" placeholder="Channel link" data-i18n-placeholder="channelLink"><textarea id="channelDescription" required placeholder="Describe your channel" data-i18n-placeholder="channelDescription"></textarea><button class="gold-btn" type="submit" data-i18n="submitRequest">Submit request</button></form>
 <p class="note" data-i18n="advertiseNote">This form currently prepares a request on your device; it does not send or store it on a server.</p></div></section>
 
+</div>
+
+<div class="page-view" data-page="trending" id="page-trending"><a class="back-home" href="#home">← Home</a>
 <section class="section" id="trending"><div class="section-head"><div><h2 data-i18n="trendingTitle">▶ Trending Videos</h2><p class="section-sub" data-i18n="trendingDesc">Explore popular topics on YouTube.</p></div></div>
 <div class="video-links"><a href="https://www.youtube.com/results?search_query=technology" target="_blank" rel="noopener" data-i18n="technology">Technology</a><a href="https://www.youtube.com/results?search_query=artificial+intelligence" target="_blank" rel="noopener" data-i18n="artificialIntelligence">AI</a><a href="https://www.youtube.com/results?search_query=gaming" target="_blank" rel="noopener" data-i18n="gaming">Gaming</a><a href="https://www.youtube.com/results?search_query=music+entertainment" target="_blank" rel="noopener" data-i18n="music">Music & Entertainment</a></div>
 <p class="note" data-i18n="trendingNote">These links open YouTube search results; a live video feed is planned for later.</p></section>
 
+</div>
+
+<div class="page-view" data-page="support" id="page-support"><a class="back-home" href="#home">← Home</a>
 <section class="section" id="support"><div class="section-head"><div><h2 data-i18n="supportTitle">◉ Support Center</h2><p class="section-sub" data-i18n="supportDesc">Help and customer support.</p></div></div>
 <div class="card"><p data-i18n="supportText">Contact the support team for help with MJAPANI TECH services.</p><a class="card-link" href="https://wa.me/255763595577" target="_blank" rel="noopener" data-i18n="whatsappSupport">Contact Support on WhatsApp →</a><p class="note" data-i18n="supportHours">Support replies are handled during working hours.</p></div></section>
 
+</div>
+
+<div class="page-view" data-page="future" id="page-future"><a class="back-home" href="#home">← Home</a>
 <section class="section" id="future"><div class="section-head"><div><h2 data-i18n="futureTitle">Coming Later</h2><p class="section-sub" data-i18n="futureDesc">More platform services are planned.</p></div></div>
 <div class="grid"><article class="card"><div class="symbol">▣</div><h3 data-i18n="wallet">Digital Wallet</h3><p data-i18n="walletDesc">Planned for a future release.</p></article><article class="card"><div class="symbol">♛</div><h3 data-i18n="premium">Premium Membership</h3><p data-i18n="premiumDesc">Planned for a future release.</p></article></div></section>
+
+</div>
+
+<div class="page-view" data-page="cyber" id="page-cyber"><a class="back-home" href="#home">← Home</a><section class="section"><div class="section-head"><div><h2>🛡 Cyber Shield</h2><p class="section-sub">Learn, protect and defend.</p></div></div><div class="grid"><article class="card"><div class="symbol">◈</div><h3>Cybersecurity Learning</h3><p>Educational cybersecurity resources and safe digital practices.</p></article><article class="card"><div class="symbol">⌁</div><h3>Digital Protection</h3><p>Guidance to help protect accounts, devices and personal information.</p></article><article class="card"><div class="symbol">◎</div><h3>Security Updates</h3><p>Important security awareness and updates will appear here.</p></article></div></section></div>
+<div class="page-view" data-page="developer" id="page-developer"><a class="back-home" href="#home">← Home</a><section class="section"><div class="section-head"><div><h2>⌘ Developer Hub</h2><p class="section-sub">Build websites and digital projects.</p></div></div><div class="card"><h3>Developer resources</h3><p>Tools, guides and digital project services will be organised here.</p></div></section></div>
+<div class="page-view" data-page="marketplace" id="page-marketplace"><a class="back-home" href="#home">← Home</a><section class="section"><div class="section-head"><div><h2>◇ Marketplace</h2><p class="section-sub">Discover digital products and services.</p></div></div><div class="empty">Marketplace products and services will appear here.</div></section></div>
+<div class="page-view" data-page="education" id="page-education"><a class="back-home" href="#home">← Home</a><section class="section"><div class="section-head"><div><h2>▤ Education</h2><p class="section-sub">Learning resources and training.</p></div></div><div class="empty">Learning resources and training will appear here.</div></section></div>
+<div class="page-view" data-page="entertainment" id="page-entertainment"><a class="back-home" href="#home">← Home</a><section class="section"><div class="section-head"><div><h2>♫ Entertainment</h2><p class="section-sub">Music and digital entertainment.</p></div></div><div class="empty">Entertainment content will appear here.</div></section></div>
+<div class="page-view" data-page="business" id="page-business"><a class="back-home" href="#home">← Home</a><section class="section"><div class="section-head"><div><h2>▣ Business Center</h2><p class="section-sub">Digital tools for business growth.</p></div></div><div class="empty">Business tools and services will appear here.</div></section></div>
+<div class="page-view" data-page="hosting" id="page-hosting"><a class="back-home" href="#home">← Home</a><section class="section"><div class="section-head"><div><h2>☁ Hosting Center</h2><p class="section-sub">Hosting and deployment services.</p></div></div><div class="empty">Hosting and deployment services will appear here.</div></section></div>
+<div class="page-view" data-page="community" id="page-community"><a class="back-home" href="#home">← Home</a><section class="section"><div class="section-head"><div><h2>◎ Community</h2><p class="section-sub">Connect and share ideas.</p></div></div><div class="empty">Community features will appear here.</div></section></div>
 
 <footer><strong style="color:var(--gold)">MJAPANI TECH</strong><p data-i18n="footerLine">A global digital ecosystem powered by technology, AI, innovation and creativity.</p><span>© <span id="year"></span> MJAPANI TECH. <span data-i18n="rights">All rights reserved.</span></span></footer>
 </main></div>
@@ -143,6 +184,24 @@ function changeLanguage(lang){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.body.style.textAlign=lang==="ar"?"right":"left";document.querySelector(".hero").style.textAlign="center";
 }
+function navigatePage(page, scrollTarget=null){
+ const known=[...document.querySelectorAll(".page-view")].some(view=>view.dataset.page===page);
+ if(!known)page="home";
+ document.querySelectorAll(".page-view").forEach(view=>view.classList.toggle("active",view.dataset.page===page));
+ document.querySelectorAll(".nav a").forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+page || (page==="home"&&["#home","#quick","#services"].includes(link.getAttribute("href")))));
+ closeMenu();
+ if(scrollTarget){setTimeout(()=>document.getElementById(scrollTarget)?.scrollIntoView({behavior:"smooth",block:"start"}),30);}
+ else window.scrollTo({top:0,behavior:"smooth"});
+ if(location.hash!=="#"+page)history.replaceState(null,"","#"+page);
+}
+document.addEventListener("click",function(event){
+ const link=event.target.closest('a[href^="#"]');if(!link)return;
+ const target=link.getAttribute("href").slice(1);if(!target)return;
+ const homeTargets=["home","quick","services"];
+ if(homeTargets.includes(target)){event.preventDefault();navigatePage("home",target==="home"?null:target);}
+ else if(document.querySelector('.page-view[data-page="'+target+'"]')){event.preventDefault();navigatePage(target);}
+});
+window.addEventListener("hashchange",()=>{const page=location.hash.slice(1);if(document.querySelector('.page-view[data-page="'+page+'"]'))navigatePage(page);});
 function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
 function closeMenu(){document.getElementById("sidebar").classList.remove("open")}
 function searchServices(){
@@ -210,6 +269,7 @@ function submitAd(event){
  console.log(body);
 }
 document.getElementById("year").textContent=new Date().getFullYear();
+const initialPage=location.hash.slice(1);if(initialPage&&document.querySelector('.page-view[data-page="'+initialPage+'"]'))navigatePage(initialPage);
 loadPublishedMedia();
 </script>
 </body>
