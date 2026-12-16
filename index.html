@@ -62,6 +62,18 @@ footer .countries{color:#eee;font-weight:700;letter-spacing:.6px;margin:0 0 8px}
 
 /* Hide the unwanted floating blue download / app-install shortcut. */
 #downloadButton,#downloadBtn,#download-fab,#downloadFab,#installButton,#installBtn,#install-fab,#installFab,.download-button,.download-btn,.download-fab,.floating-download,.install-button,.install-btn,.install-fab,.pwa-install-button,[data-download-fab],[data-install-app]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+/* Remove injected floating blue download/install bubble at the lower-right. */
+.blue-download-float-hidden,
+iframe.blue-download-float-hidden,
+body > iframe[title*="download" i],
+body > iframe[title*="install" i] {
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
 </style>
 </head>
 <body class="site-locked">
@@ -191,20 +203,53 @@ footer .countries{color:#eee;font-weight:700;letter-spacing:.6px;margin:0 0 8px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
-// Remove only explicitly labelled floating download/app-install controls.
-(function removeFloatingDownloadControl(){
- const pattern=/(download|install)[-_ ]?(app|button|btn|fab)?|pwa[-_ ]?install/i;
- function clean(){
-  document.querySelectorAll('button,a,[role="button"],[data-download-fab],[data-install-app]').forEach(el=>{
-   const label=[el.id,el.className,el.getAttribute('aria-label'),el.getAttribute('title'),el.getAttribute('data-testid')].join(' ');
-   if(pattern.test(String(label))){el.remove();return;}
-   const fixed=(()=>{try{return getComputedStyle(el).position==='fixed'}catch(_){return false}})();
-   const accessible=[el.getAttribute('aria-label'),el.getAttribute('title')].filter(Boolean).join(' ');
-   if(fixed&&pattern.test(accessible))el.remove();
+// Remove the unwanted floating blue download/app-install bubble.
+(function removeBlueFloatingBubble(){
+ const labelPattern=/(download|install|app\s?install|pwa)/i;
+ function looksBlue(color){
+  const m=String(color||"").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  if(!m) return false;
+  const r=+m[1],g=+m[2],b=+m[3];
+  return b>130 && b>r*1.12 && b>g*0.92;
+ }
+ function inspect(){
+  const candidates=document.querySelectorAll('body *');
+  candidates.forEach(el=>{
+   if(el.id==="introScreen" || el.closest("#introScreen")) return;
+   const label=[
+    el.id, typeof el.className==="string"?el.className:"",
+    el.getAttribute("aria-label"),el.getAttribute("title"),
+    el.getAttribute("data-testid"),el.getAttribute("alt")
+   ].join(" ");
+   let style;
+   try{style=getComputedStyle(el)}catch(_){return}
+   const rect=el.getBoundingClientRect();
+   const fixed=style.position==="fixed";
+   const lowerRight=rect.width>25 && rect.height>25 &&
+      rect.right>window.innerWidth-100 &&
+      rect.bottom>window.innerHeight-180;
+   const hasDownloadIcon=!!el.querySelector('svg[aria-label*="download" i],svg[data-icon*="download" i],img[alt*="download" i]');
+   const text=(el.innerText||el.textContent||"").trim();
+   const iconText=/⬇|↓|⇩|⤓/.test(text);
+   const blue=looksBlue(style.backgroundColor)||looksBlue(style.color);
+   if(labelPattern.test(label) || (fixed && lowerRight && (hasDownloadIcon || (blue && (iconText || el.tagName==="BUTTON" || el.getAttribute("role")==="button"))))){
+    el.classList.add("blue-download-float-hidden");
+    el.setAttribute("aria-hidden","true");
+   }
+  });
+  // Also suppress a lower-right injected iframe if its title identifies it as an app/download prompt.
+  document.querySelectorAll('iframe').forEach(frame=>{
+   const title=frame.getAttribute("title")||"";
+   if(labelPattern.test(title)){
+    const r=frame.getBoundingClientRect();
+    if(r.right>window.innerWidth-100 && r.bottom>window.innerHeight-180)
+      frame.classList.add("blue-download-float-hidden");
+   }
   });
  }
- clean();
- new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
+ inspect();
+ new MutationObserver(inspect).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","title","aria-label"]});
+ window.addEventListener("resize",inspect,{passive:true});
 })();
 const SUPABASE_URL="https://dqrgsngfvvhfsjfukdhw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_22HBXv3at1QJl1L1i-eIVQ_KfHm9dTZ";
