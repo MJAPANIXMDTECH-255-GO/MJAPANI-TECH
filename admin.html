@@ -215,7 +215,9 @@ th{color:var(--accent);font-weight:800}
 // Publishable key is intended for browser use. NEVER put a service_role/secret key here.
 const SUPABASE_URL = "https://dqrgsngfvvhfsjfukdhw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_22HBXv3at1QJl1L1i-eIVQ_KfHm9dTZ";
-const POSTER_BUCKET = "movie-posters";\nconst MEDIA_BUCKET = "media-files";\nconst MAX_MEDIA_BYTES = 200 * 1024 * 1024;
+const POSTER_BUCKET = "movie-posters";
+const MEDIA_BUCKET = "media-files";
+const MAX_MEDIA_BYTES = 200 * 1024 * 1024;
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 
@@ -480,7 +482,8 @@ $("refreshBtn").addEventListener("click",loadMedia);
 
 function resetForm(){
  $("mediaForm").reset();$("itemId").value="";$("price").value="0";$("status").value="draft";
- $("posterPreview").classList.add("hidden");$("posterPreview").src="";$("currentPoster").textContent="";\n $("mediaFile").value="";$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";$("currentMedia").textContent="";$("mediaUrl").value="";
+ $("posterPreview").classList.add("hidden");$("posterPreview").src="";$("currentPoster").textContent="";
+ $("mediaFile").value="";$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";$("currentMedia").textContent="";$("mediaUrl").value="";
  $("formTitle").textContent="Add media";$("saveItemBtn").textContent="Save media";existingPosterUrl="";
  message($("formMessage"),"");
 }
@@ -535,7 +538,8 @@ $("mediaForm").addEventListener("submit",async e=>{
  if(!Number.isFinite(price)||price<0){message($("formMessage"),"Enter a valid price.","error");return}
  const btn=$("saveItemBtn");btn.disabled=true;btn.textContent="Saving...";
  try{
-  const poster_url=await uploadPoster($("posterFile").files[0]);\n  const media_url=await uploadMedia($("mediaFile").files[0]);
+  const poster_url=await uploadPoster($("posterFile").files[0]);
+  const media_url=await uploadMedia($("mediaFile").files[0]);
   const payload={title,creator:$("creator").value.trim()||null,description:$("description").value.trim()||null,
    category:$("category").value,price,currency:$("currency").value,poster_url,
    media_url,status:$("status").value,updated_at:new Date().toISOString()};
@@ -569,7 +573,8 @@ function editItem(id){
  const x=mediaRows.find(r=>String(r.id)===String(id));if(!x)return;
  $("itemId").value=x.id;$("title").value=x.title||"";$("creator").value=x.creator||"";
  $("description").value=x.description||"";$("category").value=x.category||"movie";$("price").value=x.price??0;
- $("currency").value=x.currency||"TZS";$("status").value=x.status||"draft";$("mediaUrl").value=x.media_url||"";\n $("mediaFile").value="";$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";$("currentMedia").textContent=x.media_url?"Video ya sasa imehifadhiwa. Ukichagua nyingine, itabadilishwa.":"Hakuna video iliyohifadhiwa.";
+ $("currency").value=x.currency||"TZS";$("status").value=x.status||"draft";$("mediaUrl").value=x.media_url||"";
+ $("mediaFile").value="";$("mediaFileInfo").textContent="Hakuna video mpya iliyochaguliwa.";$("currentMedia").textContent=x.media_url?"Video ya sasa imehifadhiwa. Ukichagua nyingine, itabadilishwa.":"Hakuna video iliyohifadhiwa.";
  existingPosterUrl=x.poster_url||"";$("currentPoster").textContent=existingPosterUrl?"Current poster is saved. Upload another image to replace it.":"No poster uploaded.";
  if(existingPosterUrl){$("posterPreview").src=existingPosterUrl;$("posterPreview").classList.remove("hidden")}
  else{$("posterPreview").classList.add("hidden")}
