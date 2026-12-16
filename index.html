@@ -8,68 +8,37 @@
 <title>MJAPANI TECH | The Future Is Digital</title>
 <style>
 :root{--gold:#d6ae54;--bg:#080808;--panel:#111;--panel2:#171717;--white:#f5f5f5;--muted:#aaa;--line:#292929;--red:#c94343}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-button,input,select,textarea{font:inherit}
-button,a{ -webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#090909;border-bottom:1px solid #28231a}
-.brand{font-size:20px;font-weight:900;letter-spacing:1.2px;color:var(--gold)}
-.brand span{color:#fff}
-.top-actions{display:flex;align-items:center;gap:9px}
-.language{max-width:145px;background:#171717;color:#fff;border:1px solid #5c4a25;border-radius:8px;padding:8px;font-size:13px}
+.brand{font-size:20px;font-weight:900;letter-spacing:1.2px;color:var(--gold)}.brand span{color:#fff}
+.top-actions{display:flex;align-items:center;gap:9px}.language{max-width:145px;background:#171717;color:#fff;border:1px solid #5c4a25;border-radius:8px;padding:8px;font-size:13px}
 .direct{font-size:11px;color:var(--gold);border:1px solid #5c4a25;border-radius:20px;padding:6px 9px;white-space:nowrap}
 .menu-btn{background:transparent;color:var(--gold);border:1px solid #5c4a25;border-radius:8px;padding:7px 11px;font-size:20px}
-.layout{display:flex;min-height:calc(100vh - 60px)}
-.sidebar{width:255px;flex-shrink:0;background:#0d0d0d;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:59px;height:calc(100vh - 59px);overflow:auto}
-.side-label{color:#8d8d8d;font-size:10px;letter-spacing:1.5px;margin:8px 10px}
-.nav a{display:block;padding:10px 12px;margin:3px 0;border-radius:8px;color:#ddd;font-size:14px}
-.nav a:hover,.nav a.active{background:#211c11;color:var(--gold)}
-.main{min-width:0;flex:1;padding:24px;max-width:1400px;margin:auto}
+.layout{display:flex;min-height:calc(100vh - 60px)}.sidebar{width:255px;flex-shrink:0;background:#0d0d0d;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:59px;height:calc(100vh - 59px);overflow:auto}
+.side-label{color:#8d8d8d;font-size:10px;letter-spacing:1.5px;margin:8px 10px}.nav a{display:block;padding:10px 12px;margin:3px 0;border-radius:8px;color:#ddd;font-size:14px}
+.nav a:hover,.nav a.active{background:#211c11;color:var(--gold)}.main{min-width:0;flex:1;padding:24px;max-width:1400px;margin:auto}
 .hero{padding:48px 24px 38px;text-align:center;border:1px solid #3b301b;border-radius:16px;background:radial-gradient(ellipse at top,#211a0c 0%,#0b0b0b 60%)}
-.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:bold}
-.hero h1{font-size:clamp(32px,6vw,62px);line-height:1.08;margin:14px 0;color:#fff}
-.hero h1 span{color:var(--gold)}
-.hero p{max-width:680px;margin:0 auto 22px;color:#c9c9c9}
-.primary-btn,.gold-btn{display:inline-block;border:0;border-radius:8px;background:var(--gold);color:#080808;font-weight:bold;padding:11px 17px;cursor:pointer}
-.section{margin:35px 0;scroll-margin-top:85px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}
-.section h2{font-size:23px;margin:0;color:var(--gold)}
-.section-sub{font-size:13px;color:var(--muted);margin:4px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px}
-.card{background:linear-gradient(145deg,#171717,#101010);border:1px solid #2b2b2b;border-radius:12px;padding:17px;min-width:0}
-.card h3{margin:0 0 6px;font-size:17px;color:#fff}
-.card p{margin:0;color:#aaa;font-size:13px}
-.card .symbol{font-size:24px;margin-bottom:8px;color:var(--gold)}
-.card-link{display:inline-block;margin-top:13px;color:var(--gold);font-size:13px;font-weight:bold}
-.searchbar{width:100%;max-width:520px;background:#141414;color:white;border:1px solid #514222;border-radius:9px;padding:12px 14px;outline:none}
-.quick-grid .card{padding:14px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
-.toolbar select,.toolbar input{background:#151515;color:#fff;border:1px solid #49402d;border-radius:8px;padding:10px}
-.movie-card{overflow:hidden;padding:0}
-.poster{height:145px;background:linear-gradient(135deg,#211a0d,#101010);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:36px;border-bottom:1px solid #302817}
-.movie-info{padding:14px}
-.movie-tag{display:inline-block;color:var(--gold);font-size:10px;border:1px solid #554321;padding:3px 7px;border-radius:20px;margin-bottom:7px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:bold}.hero h1{font-size:clamp(32px,6vw,62px);line-height:1.08;margin:14px 0;color:#fff}.hero h1 span{color:var(--gold)}
+.hero p{max-width:680px;margin:0 auto 22px;color:#c9c9c9}.primary-btn,.gold-btn{display:inline-block;border:0;border-radius:8px;background:var(--gold);color:#080808;font-weight:bold;padding:11px 17px;cursor:pointer}
+.section{margin:35px 0;scroll-margin-top:85px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}
+.section h2{font-size:23px;margin:0;color:var(--gold)}.section-sub{font-size:13px;color:var(--muted);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px}.card{background:linear-gradient(145deg,#171717,#101010);border:1px solid #2b2b2b;border-radius:12px;padding:17px;min-width:0}
+.card h3{margin:0 0 6px;font-size:17px;color:#fff}.card p{margin:0;color:#aaa;font-size:13px}.card .symbol{font-size:24px;margin-bottom:8px;color:var(--gold)}
+.card-link{display:inline-block;margin-top:13px;color:var(--gold);font-size:13px;font-weight:bold}.searchbar{width:100%;max-width:520px;background:#141414;color:white;border:1px solid #514222;border-radius:9px;padding:12px 14px;outline:none}
+.quick-grid .card{padding:14px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.toolbar select,.toolbar input{background:#151515;color:#fff;border:1px solid #49402d;border-radius:8px;padding:10px}
+.movie-card{overflow:hidden;padding:0}.poster{height:145px;background:linear-gradient(135deg,#211a0d,#101010);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:36px;border-bottom:1px solid #302817;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover}.movie-info{padding:14px}.movie-tag{display:inline-block;color:var(--gold);font-size:10px;border:1px solid #554321;padding:3px 7px;border-radius:20px;margin-bottom:7px}
 .small-btn{display:inline-block;margin-top:12px;padding:8px 11px;border:1px solid #8a6b2e;color:var(--gold);border-radius:7px;background:transparent;cursor:pointer;font-size:12px}
-.form{display:grid;gap:10px;max-width:650px}
-.form input,.form textarea{width:100%;background:#151515;color:#fff;border:1px solid #383838;border-radius:8px;padding:12px}
-.form textarea{min-height:95px;resize:vertical}
-.note{font-size:12px;color:#aaa}
-.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#15130e;color:#ccc;font-size:13px;margin-top:12px}
-.video-links{display:flex;flex-wrap:wrap;gap:10px}
-.video-links a{border:1px solid #3b301b;padding:10px 13px;border-radius:8px;color:var(--gold);font-size:13px}
+.form{display:grid;gap:10px;max-width:650px}.form input,.form textarea{width:100%;background:#151515;color:#fff;border:1px solid #383838;border-radius:8px;padding:12px}
+.form textarea{min-height:95px;resize:vertical}.note{font-size:12px;color:#aaa}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#15130e;color:#ccc;font-size:13px;margin-top:12px}
+.video-links{display:flex;flex-wrap:wrap;gap:10px}.video-links a{border:1px solid #3b301b;padding:10px 13px;border-radius:8px;color:var(--gold);font-size:13px}
 footer{border-top:1px solid #292929;padding:25px 10px;text-align:center;color:#888;font-size:12px;margin-top:40px}
-.modal{display:none;position:fixed;inset:0;z-index:50;background:#000b;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#000b;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
 .modal-box{background:#151515;border:1px solid #6b5427;border-radius:13px;max-width:480px;width:100%;padding:22px;position:relative}
-.modal-close{position:absolute;right:12px;top:8px;background:none;border:0;color:#fff;font-size:25px;cursor:pointer}
-.empty{color:#aaa;padding:22px;text-align:center;border:1px dashed #49402d;border-radius:10px;grid-column:1/-1}
+.modal-close{position:absolute;right:12px;top:8px;background:none;border:0;color:#fff;font-size:25px;cursor:pointer}.empty{color:#aaa;padding:22px;text-align:center;border:1px dashed #49402d;border-radius:10px;grid-column:1/-1}
 .hidden{display:none!important}
-@media(max-width:800px){
- .layout{display:block}.sidebar{display:none;position:fixed;z-index:30;top:58px;left:0;height:calc(100vh - 58px);width:275px;box-shadow:10px 0 30px #000}
- .sidebar.open{display:block}.main{padding:15px}.hero{padding:38px 16px}.section{margin:28px 0}
-}
+@media(max-width:800px){.layout{display:block}.sidebar{display:none;position:fixed;z-index:30;top:58px;left:0;height:calc(100vh - 58px);width:275px;box-shadow:10px 0 30px #000}.sidebar.open{display:block}.main{padding:15px}.hero{padding:38px 16px}.section{margin:28px 0}}
 @media(max-width:420px){.brand{font-size:17px}.direct{display:none}.language{max-width:125px}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.card h3{font-size:15px}}
 </style>
 </head>
@@ -79,11 +48,7 @@ footer{border-top:1px solid #292929;padding:25px 10px;text-align:center;color:#8
  <a class="brand" href="#home">MJAPANI <span>TECH.</span></a>
  <div class="top-actions">
   <select id="languageSelect" class="language" aria-label="Choose language" onchange="changeLanguage(this.value)">
-   <option value="en">English</option><option value="sw">Kiswahili</option><option value="ar">العربية</option>
-   <option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option>
-   <option value="de">Deutsch</option><option value="zh">中文</option><option value="hi">हिन्दी</option>
-   <option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option>
-   <option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="it">Italiano</option>
+   <option value="en">English</option><option value="sw">Kiswahili</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="it">Italiano</option>
   </select>
   <span class="direct" data-i18n="direct">DIRECT ACCESS</span>
  </div>
@@ -93,7 +58,7 @@ footer{border-top:1px solid #292929;padding:25px 10px;text-align:center;color:#8
  <div class="side-label" data-i18n="navigation">NAVIGATION</div>
  <nav class="nav">
   <a href="#home" onclick="closeMenu()" data-i18n="home">⌂ Home</a>
-  <a href="#quick" onclick="closeMenu" data-i18n="quick">⚡ Quick Access</a>
+  <a href="#quick" onclick="closeMenu()" data-i18n="quick">⚡ Quick Access</a>
   <a href="#services" onclick="closeMenu()" data-i18n="allServices">✦ All Services</a>
   <a href="#ai" onclick="closeMenu()" data-i18n="aiCenter">AI Center</a>
   <a href="#movies" onclick="closeMenu()" data-i18n="movies">Movies & DJ Clips</a>
@@ -105,138 +70,78 @@ footer{border-top:1px solid #292929;padding:25px 10px;text-align:center;color:#8
  <nav class="nav"><a href="#future" onclick="closeMenu()" data-i18n="future">Coming Later</a></nav>
 </aside>
 <main class="main">
-<section class="hero" id="home">
- <div class="eyebrow" data-i18n="futureDigital">THE FUTURE IS DIGITAL</div>
- <h1><span data-i18n="welcome">WELCOME TO</span><br>MJAPANI <span>TECH</span></h1>
- <p data-i18n="heroDesc">A global digital ecosystem powered by technology, artificial intelligence, innovation and creativity.</p>
- <a class="primary-btn" href="#services" data-i18n="explore">Explore Platform →</a>
-</section>
+<section class="hero" id="home"><div class="eyebrow" data-i18n="futureDigital">THE FUTURE IS DIGITAL</div><h1><span data-i18n="welcome">WELCOME TO</span><br>MJAPANI <span>TECH</span></h1><p data-i18n="heroDesc">A global digital ecosystem powered by technology, artificial intelligence, innovation and creativity.</p><a class="primary-btn" href="#services" data-i18n="explore">Explore Platform →</a></section>
 
-<section class="section" id="quick">
- <div class="section-head"><div><h2 data-i18n="quickTitle">⚡ Quick Access</h2><p class="section-sub" data-i18n="quickDesc">Jump directly to the most-used areas of MJAPANI TECH.</p></div></div>
- <div class="grid quick-grid">
-  <article class="card"><div class="symbol">✦</div><h3 data-i18n="aiCenter">AI Center</h3><p data-i18n="aiDesc">AI tools & assistants</p><a class="card-link" href="#ai" data-i18n="openSection">Open section →</a></article>
-  <article class="card"><div class="symbol">🎬</div><h3 data-i18n="movies">Movies & Clips</h3><p data-i18n="moviesDesc">Movies and DJ weekly clips</p><a class="card-link" href="#movies" data-i18n="openSection">Open section →</a></article>
-  <article class="card"><div class="symbol">🛡</div><h3 data-i18n="cyber">Cyber Shield</h3><p data-i18n="cyberDesc">Learn, protect and defend</p><a class="card-link" href="#services" data-i18n="openSection">Open section →</a></article>
-  <article class="card"><div class="symbol">💬</div><h3 data-i18n="support">Support Center</h3><p data-i18n="supportDesc">Help and customer support</p><a class="card-link" href="#support" data-i18n="openSection">Open section →</a></article>
- </div>
-</section>
+<section class="section" id="quick"><div class="section-head"><div><h2 data-i18n="quickTitle">⚡ Quick Access</h2><p class="section-sub" data-i18n="quickDesc">Jump directly to the most-used areas of MJAPANI TECH.</p></div></div>
+<div class="grid quick-grid">
+ <article class="card"><div class="symbol">✦</div><h3 data-i18n="aiCenter">AI Center</h3><p data-i18n="aiDesc">AI tools & assistants</p><a class="card-link" href="#ai" data-i18n="openSection">Open section →</a></article>
+ <article class="card"><div class="symbol">🎬</div><h3 data-i18n="movies">Movies & Clips</h3><p data-i18n="moviesDesc">Movies and DJ weekly clips</p><a class="card-link" href="#movies" data-i18n="openSection">Open section →</a></article>
+ <article class="card"><div class="symbol">🛡</div><h3 data-i18n="cyber">Cyber Shield</h3><p data-i18n="cyberDesc">Learn, protect and defend</p><a class="card-link" href="#services" data-i18n="openSection">Open section →</a></article>
+ <article class="card"><div class="symbol">💬</div><h3 data-i18n="support">Support Center</h3><p data-i18n="supportDesc">Help and customer support</p><a class="card-link" href="#support" data-i18n="openSection">Open section →</a></article>
+</div></section>
 
-<section class="section" id="services">
- <div class="section-head"><div><h2 data-i18n="servicesTitle">✦ All Services</h2><p class="section-sub" data-i18n="servicesDesc">Explore the MJAPANI TECH digital ecosystem.</p></div></div>
- <input class="searchbar" id="serviceSearch" type="search" placeholder="Search services..." data-i18n-placeholder="searchPlaceholder" oninput="searchServices()">
- <div class="grid" id="serviceGrid" style="margin-top:14px">
-  <article class="card service-card" data-search="ai center artificial intelligence tools assistants"><div class="symbol">✦</div><h3 data-i18n="aiCenter">AI Center</h3><p data-i18n="aiDesc">AI tools & assistants</p></article>
-  <article class="card service-card" data-search="cyber shield cybersecurity protection"><div class="symbol">🛡</div><h3 data-i18n="cyber">Cyber Shield</h3><p data-i18n="cyberDesc">Learn, protect and defend</p></article>
-  <article class="card service-card" data-search="developer hub website coding"><div class="symbol">⌘</div><h3 data-i18n="developer">Developer Hub</h3><p data-i18n="developerDesc">Build websites and digital projects</p></article>
-  <article class="card service-card" data-search="marketplace digital products"><div class="symbol">◇</div><h3 data-i18n="marketplace">Marketplace</h3><p data-i18n="marketplaceDesc">Discover digital products and services</p></article>
-  <article class="card service-card" data-search="education learning training"><div class="symbol">▤</div><h3 data-i18n="education">Education</h3><p data-i18n="educationDesc">Learning resources and training</p></article>
-  <article class="card service-card" data-search="entertainment music videos"><div class="symbol">♫</div><h3 data-i18n="entertainment">Entertainment</h3><p data-i18n="entertainmentDesc">Music and digital entertainment</p></article>
-  <article class="card service-card" data-search="business center"><div class="symbol">▣</div><h3 data-i18n="business">Business Center</h3><p data-i18n="businessDesc">Digital tools for business growth</p></article>
-  <article class="card service-card" data-search="hosting deployment domain"><div class="symbol">☁</div><h3 data-i18n="hosting">Hosting Center</h3><p data-i18n="hostingDesc">Hosting and deployment services</p></article>
-  <article class="card service-card" data-search="community network"><div class="symbol">◎</div><h3 data-i18n="community">Community</h3><p data-i18n="communityDesc">Connect and share ideas</p></article>
-  <article class="card service-card" data-search="support help contact"><div class="symbol">◉</div><h3 data-i18n="support">Support Center</h3><p data-i18n="supportDesc">Help and customer support</p></article>
- </div>
- <p class="note hidden" id="noServices" data-i18n="noResults">No matching services found.</p>
-</section>
+<section class="section" id="services"><div class="section-head"><div><h2 data-i18n="servicesTitle">✦ All Services</h2><p class="section-sub" data-i18n="servicesDesc">Explore the MJAPANI TECH digital ecosystem.</p></div></div>
+<input class="searchbar" id="serviceSearch" type="search" placeholder="Search services..." data-i18n-placeholder="searchPlaceholder" oninput="searchServices()">
+<div class="grid" id="serviceGrid" style="margin-top:14px">
+ <article class="card service-card" data-search="ai center artificial intelligence tools assistants"><div class="symbol">✦</div><h3 data-i18n="aiCenter">AI Center</h3><p data-i18n="aiDesc">AI tools & assistants</p></article>
+ <article class="card service-card" data-search="cyber shield cybersecurity protection"><div class="symbol">🛡</div><h3 data-i18n="cyber">Cyber Shield</h3><p data-i18n="cyberDesc">Learn, protect and defend</p></article>
+ <article class="card service-card" data-search="developer hub website coding"><div class="symbol">⌘</div><h3 data-i18n="developer">Developer Hub</h3><p data-i18n="developerDesc">Build websites and digital projects</p></article>
+ <article class="card service-card" data-search="marketplace digital products"><div class="symbol">◇</div><h3 data-i18n="marketplace">Marketplace</h3><p data-i18n="marketplaceDesc">Discover digital products and services</p></article>
+ <article class="card service-card" data-search="education learning training"><div class="symbol">▤</div><h3 data-i18n="education">Education</h3><p data-i18n="educationDesc">Learning resources and training</p></article>
+ <article class="card service-card" data-search="entertainment music videos"><div class="symbol">♫</div><h3 data-i18n="entertainment">Entertainment</h3><p data-i18n="entertainmentDesc">Music and digital entertainment</p></article>
+ <article class="card service-card" data-search="business center"><div class="symbol">▣</div><h3 data-i18n="business">Business Center</h3><p data-i18n="businessDesc">Digital tools for business growth</p></article>
+ <article class="card service-card" data-search="hosting deployment domain"><div class="symbol">☁</div><h3 data-i18n="hosting">Hosting Center</h3><p data-i18n="hostingDesc">Hosting and deployment services</p></article>
+ <article class="card service-card" data-search="community network"><div class="symbol">◎</div><h3 data-i18n="community">Community</h3><p data-i18n="communityDesc">Connect and share ideas</p></article>
+ <article class="card service-card" data-search="support help contact"><div class="symbol">◉</div><h3 data-i18n="support">Support Center</h3><p data-i18n="supportDesc">Help and customer support</p></article>
+</div><p class="note hidden" id="noServices" data-i18n="noResults">No matching services found.</p></section>
 
-<section class="section" id="ai">
- <div class="section-head"><div><h2 data-i18n="aiTitle">✦ AI Center</h2><p class="section-sub" data-i18n="aiSectionDesc">Explore artificial intelligence tools and assistants.</p></div></div>
- <div class="grid">
-  <article class="card"><div class="symbol">✧</div><h3 data-i18n="aiAssistant">AI Assistant</h3><p data-i18n="aiComing">AI assistant integration is planned for a future update.</p></article>
-  <article class="card"><div class="symbol">⌁</div><h3 data-i18n="aiTools">AI Tools</h3><p data-i18n="aiToolsDesc">A collection of useful AI tools will appear here.</p></article>
- </div>
-</section>
+<section class="section" id="ai"><div class="section-head"><div><h2 data-i18n="aiTitle">✦ AI Center</h2><p class="section-sub" data-i18n="aiSectionDesc">Explore artificial intelligence tools and assistants.</p></div></div>
+<div class="grid"><article class="card"><div class="symbol">✧</div><h3 data-i18n="aiAssistant">AI Assistant</h3><p data-i18n="aiComing">AI assistant integration is planned for a future update.</p></article><article class="card"><div class="symbol">⌁</div><h3 data-i18n="aiTools">AI Tools</h3><p data-i18n="aiToolsDesc">A collection of useful AI tools will appear here.</p></article></div></section>
 
-<section class="section" id="movies">
- <div class="section-head"><div><h2 data-i18n="moviesTitle">🎬 Movies & DJ Clips Store</h2><p class="section-sub" data-i18n="moviesIntro">Browse movies and weekly DJ clips available on the platform.</p></div></div>
- <div class="toolbar">
-  <input id="movieSearch" type="search" placeholder="Search movies or clips..." data-i18n-placeholder="movieSearch" oninput="filterMovies()">
-  <select id="movieCategory" onchange="filterMovies()" aria-label="Filter category">
-   <option value="all" data-i18n="allCategories">All categories</option><option value="movie" data-i18n="moviesOnly">Movies</option><option value="dj" data-i18n="djClips">DJ Clips</option>
-  </select>
- </div>
- <div class="grid" id="movieGrid">
-  <article class="card movie-card" data-category="movie" data-title="new releases coming soon"><div class="poster">🎬</div><div class="movie-info"><span class="movie-tag" data-i18n="comingSoon">COMING SOON</span><h3 data-i18n="newReleases">New releases coming soon</h3><p data-i18n="moviePlaceholder">New movie listings will be published here after review.</p><button class="small-btn" onclick="showInfoKey('catalogueInfo')" data-i18n="viewDetails">View details</button></div></article>
-  <article class="card movie-card" data-category="dj" data-title="dj weekly clips"><div class="poster">♫</div><div class="movie-info"><span class="movie-tag" data-i18n="djWeekly">DJ WEEKLY CLIPS</span><h3 data-i18n="weeklyMixes">DJ Weekly Clips</h3><p data-i18n="djPlaceholder">DJ mixes and clips will be added to this catalogue.</p><button class="small-btn" onclick="showInfoKey('catalogueInfo')" data-i18n="viewDetails">View details</button></div></article>
- </div>
- <div class="notice" data-i18n="movieNotice">Catalogue preview only. Items, prices and download options will appear when officially published. Download access may require payment review and approval.</div>
-</section>
+<section class="section" id="movies"><div class="section-head"><div><h2 data-i18n="moviesTitle">🎬 Movies & DJ Clips Store</h2><p class="section-sub" data-i18n="moviesIntro">Browse movies and weekly DJ clips available on the platform.</p></div></div>
+<div class="toolbar"><input id="movieSearch" type="search" placeholder="Search movies or clips..." data-i18n-placeholder="movieSearch" oninput="filterMovies()">
+<select id="movieCategory" onchange="filterMovies()" aria-label="Filter category"><option value="all" data-i18n="allCategories">All categories</option><option value="movie" data-i18n="moviesOnly">Movies</option><option value="dj_clip" data-i18n="djClips">DJ Clips</option></select></div>
+<div class="grid" id="movieGrid"><div class="empty" id="movieLoading">Loading published movies and DJ clips...</div></div>
+<div class="notice" data-i18n="movieNotice">Only officially published items appear here. Download access may require payment review and approval.</div></section>
 
-<section class="section" id="advertise">
- <div class="section-head"><div><h2 data-i18n="advertiseTitle">📢 Advertise a Channel</h2><p class="section-sub" data-i18n="advertiseDesc">Submit your channel for review and promotion.</p></div></div>
- <div class="card">
-  <h3 data-i18n="advertisePrice">Promotion fee: TSh 2,000</h3>
-  <form class="form" onsubmit="submitAd(event)">
-   <input id="channelName" required placeholder="Channel name" data-i18n-placeholder="channelName">
-   <input id="phone" required type="tel" placeholder="Your phone number" data-i18n-placeholder="phone">
-   <input id="channelLink" required type="url" placeholder="Channel link" data-i18n-placeholder="channelLink">
-   <textarea id="channelDescription" required placeholder="Describe your channel" data-i18n-placeholder="channelDescription"></textarea>
-   <button class="gold-btn" type="submit" data-i18n="submitRequest">Submit request</button>
-  </form>
-  <p class="note" data-i18n="advertiseNote">This form currently prepares a request on your device; it does not send or store it on a server.</p>
- </div>
-</section>
+<section class="section" id="advertise"><div class="section-head"><div><h2 data-i18n="advertiseTitle">📢 Advertise a Channel</h2><p class="section-sub" data-i18n="advertiseDesc">Submit your channel for review and promotion.</p></div></div>
+<div class="card"><h3 data-i18n="advertisePrice">Promotion fee: TSh 2,000</h3><form class="form" onsubmit="submitAd(event)">
+<input id="channelName" required placeholder="Channel name" data-i18n-placeholder="channelName"><input id="phone" required type="tel" placeholder="Your phone number" data-i18n-placeholder="phone"><input id="channelLink" required type="url" placeholder="Channel link" data-i18n-placeholder="channelLink"><textarea id="channelDescription" required placeholder="Describe your channel" data-i18n-placeholder="channelDescription"></textarea><button class="gold-btn" type="submit" data-i18n="submitRequest">Submit request</button></form>
+<p class="note" data-i18n="advertiseNote">This form currently prepares a request on your device; it does not send or store it on a server.</p></div></section>
 
-<section class="section" id="trending">
- <div class="section-head"><div><h2 data-i18n="trendingTitle">▶ Trending Videos</h2><p class="section-sub" data-i18n="trendingDesc">Explore popular topics on YouTube.</p></div></div>
- <div class="video-links">
-  <a href="https://www.youtube.com/results?search_query=technology" target="_blank" rel="noopener" data-i18n="technology">Technology</a>
-  <a href="https://www.youtube.com/results?search_query=artificial+intelligence" target="_blank" rel="noopener" data-i18n="artificialIntelligence">AI</a>
-  <a href="https://www.youtube.com/results?search_query=gaming" target="_blank" rel="noopener" data-i18n="gaming">Gaming</a>
-  <a href="https://www.youtube.com/results?search_query=music+entertainment" target="_blank" rel="noopener" data-i18n="music">Music & Entertainment</a>
- </div>
- <p class="note" data-i18n="trendingNote">These links open YouTube search results; a live video feed is planned for later.</p>
-</section>
+<section class="section" id="trending"><div class="section-head"><div><h2 data-i18n="trendingTitle">▶ Trending Videos</h2><p class="section-sub" data-i18n="trendingDesc">Explore popular topics on YouTube.</p></div></div>
+<div class="video-links"><a href="https://www.youtube.com/results?search_query=technology" target="_blank" rel="noopener" data-i18n="technology">Technology</a><a href="https://www.youtube.com/results?search_query=artificial+intelligence" target="_blank" rel="noopener" data-i18n="artificialIntelligence">AI</a><a href="https://www.youtube.com/results?search_query=gaming" target="_blank" rel="noopener" data-i18n="gaming">Gaming</a><a href="https://www.youtube.com/results?search_query=music+entertainment" target="_blank" rel="noopener" data-i18n="music">Music & Entertainment</a></div>
+<p class="note" data-i18n="trendingNote">These links open YouTube search results; a live video feed is planned for later.</p></section>
 
-<section class="section" id="support">
- <div class="section-head"><div><h2 data-i18n="supportTitle">◉ Support Center</h2><p class="section-sub" data-i18n="supportDesc">Help and customer support.</p></div></div>
- <div class="card"><p data-i18n="supportText">Contact the support team for help with MJAPANI TECH services.</p><a class="card-link" href="https://wa.me/255763595577" target="_blank" rel="noopener" data-i18n="whatsappSupport">Contact Support on WhatsApp →</a><p class="note" data-i18n="supportHours">Support replies are handled during working hours.</p></div>
-</section>
+<section class="section" id="support"><div class="section-head"><div><h2 data-i18n="supportTitle">◉ Support Center</h2><p class="section-sub" data-i18n="supportDesc">Help and customer support.</p></div></div>
+<div class="card"><p data-i18n="supportText">Contact the support team for help with MJAPANI TECH services.</p><a class="card-link" href="https://wa.me/255763595577" target="_blank" rel="noopener" data-i18n="whatsappSupport">Contact Support on WhatsApp →</a><p class="note" data-i18n="supportHours">Support replies are handled during working hours.</p></div></section>
 
-<section class="section" id="future">
- <div class="section-head"><div><h2 data-i18n="futureTitle">Coming Later</h2><p class="section-sub" data-i18n="futureDesc">More platform services are planned.</p></div></div>
- <div class="grid">
-  <article class="card"><div class="symbol">▣</div><h3 data-i18n="wallet">Digital Wallet</h3><p data-i18n="walletDesc">Planned for a future release.</p></article>
-  <article class="card"><div class="symbol">♛</div><h3 data-i18n="premium">Premium Membership</h3><p data-i18n="premiumDesc">Planned for a future release.</p></article>
- </div>
-</section>
+<section class="section" id="future"><div class="section-head"><div><h2 data-i18n="futureTitle">Coming Later</h2><p class="section-sub" data-i18n="futureDesc">More platform services are planned.</p></div></div>
+<div class="grid"><article class="card"><div class="symbol">▣</div><h3 data-i18n="wallet">Digital Wallet</h3><p data-i18n="walletDesc">Planned for a future release.</p></article><article class="card"><div class="symbol">♛</div><h3 data-i18n="premium">Premium Membership</h3><p data-i18n="premiumDesc">Planned for a future release.</p></article></div></section>
+
 <footer><strong style="color:var(--gold)">MJAPANI TECH</strong><p data-i18n="footerLine">A global digital ecosystem powered by technology, AI, innovation and creativity.</p><span>© <span id="year"></span> MJAPANI TECH. <span data-i18n="rights">All rights reserved.</span></span></footer>
-</main>
-</div>
+</main></div>
 
 <div class="modal" id="infoModal" onclick="if(event.target===this)hideModal()"><div class="modal-box"><button class="modal-close" onclick="hideModal()" aria-label="Close">×</button><h3 id="modalTitle" data-i18n="information">Information</h3><p id="modalText"></p><button class="small-btn" onclick="hideModal()" data-i18n="close">Close</button></div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+"use strict";
+const SUPABASE_URL="https://dqrgsngfvvhfsjfukdhw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_22HBXv3at1QJl1L1i-eIVQ_KfHm9dTZ";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
 const translations={
-en:{direct:"DIRECT ACCESS",navigation:"NAVIGATION",platform:"PLATFORM",home:"⌂ Home",quick:"⚡ Quick Access",allServices:"✦ All Services",aiCenter:"AI Center",movies:"Movies & DJ Clips",advertise:"Advertise a Channel",trending:"Trending Videos",support:"Support Center",future:"Coming Later",futureDigital:"THE FUTURE IS DIGITAL",welcome:"WELCOME TO",heroDesc:"A global digital ecosystem powered by technology, artificial intelligence, innovation and creativity.",explore:"Explore Platform →",quickTitle:"⚡ Quick Access",quickDesc:"Jump directly to the most-used areas of MJAPANI TECH.",aiDesc:"AI tools & assistants",moviesDesc:"Movies and DJ weekly clips",cyber:"Cyber Shield",cyberDesc:"Learn, protect and defend",supportDesc:"Help and customer support",openSection:"Open section →",servicesTitle:"✦ All Services",servicesDesc:"Explore the MJAPANI TECH digital ecosystem.",searchPlaceholder:"Search services...",developer:"Developer Hub",developerDesc:"Build websites and digital projects",marketplace:"Marketplace",marketplaceDesc:"Discover digital products and services",education:"Education",educationDesc:"Learning resources and training",entertainment:"Entertainment",entertainmentDesc:"Music and digital entertainment",business:"Business Center",businessDesc:"Digital tools for business growth",hosting:"Hosting Center",hostingDesc:"Hosting and deployment services",community:"Community",communityDesc:"Connect and share ideas",noResults:"No matching services found.",aiTitle:"✦ AI Center",aiSectionDesc:"Explore artificial intelligence tools and assistants.",aiAssistant:"AI Assistant",aiComing:"AI assistant integration is planned for a future update.",aiTools:"AI Tools",aiToolsDesc:"A collection of useful AI tools will appear here.",moviesTitle:"🎬 Movies & DJ Clips Store",moviesIntro:"Browse movies and weekly DJ clips available on the platform.",movieSearch:"Search movies or clips...",allCategories:"All categories",moviesOnly:"Movies",djClips:"DJ Clips",comingSoon:"COMING SOON",newReleases:"New releases coming soon",moviePlaceholder:"New movie listings will be published here after review.",viewDetails:"View details",djWeekly:"DJ WEEKLY CLIPS",weeklyMixes:"DJ Weekly Clips",djPlaceholder:"DJ mixes and clips will be added to this catalogue.",movieNotice:"Catalogue preview only. Items, prices and download options will appear when officially published. Download access may require payment review and approval.",advertiseTitle:"📢 Advertise a Channel",advertiseDesc:"Submit your channel for review and promotion.",advertisePrice:"Promotion fee: TSh 2,000",channelName:"Channel name",phone:"Your phone number",channelLink:"Channel link",channelDescription:"Describe your channel",submitRequest:"Submit request",advertiseNote:"This form currently prepares a request on your device; it does not send or store it on a server.",trendingTitle:"▶ Trending Videos",trendingDesc:"Explore popular topics on YouTube.",technology:"Technology",artificialIntelligence:"AI",gaming:"Gaming",music:"Music & Entertainment",trendingNote:"These links open YouTube search results; a live video feed is planned for later.",supportTitle:"◉ Support Center",supportText:"Contact the support team for help with MJAPANI TECH services.",whatsappSupport:"Contact Support on WhatsApp →",supportHours:"Support replies are handled during working hours.",futureTitle:"Coming Later",futureDesc:"More platform services are planned.",wallet:"Digital Wallet",walletDesc:"Planned for a future release.",premium:"Premium Membership",premiumDesc:"Planned for a future release.",footerLine:"A global digital ecosystem powered by technology, AI, innovation and creativity.",rights:"All rights reserved.",information:"Information",close:"Close",catalogueInfo:"This catalogue is a preview. New listings will be added after they have been reviewed and approved."},
-sw:{direct:"INGIA MOJA KWA MOJA",navigation:"MENYU",platform:"JUKWAA",home:"⌂ Mwanzo",quick:"⚡ Ufikiaji wa Haraka",allServices:"✦ Huduma Zote",aiCenter:"Kituo cha AI",movies:"Filamu na DJ Clips",advertise:"Tangaza Channel",trending:"Video Zinazovuma",support:"Kituo cha Msaada",future:"Vinakuja Baadaye",futureDigital:"SIKU ZIJAZO NI ZA KIDIJITALI",welcome:"KARIBU KWENYE",heroDesc:"Mfumo wa kidijitali wa kimataifa unaoendeshwa na teknolojia, akili mnemba, ubunifu na maendeleo.",explore:"Chunguza Jukwaa →",quickTitle:"⚡ Ufikiaji wa Haraka",quickDesc:"Fungua sehemu zinazotumika zaidi za MJAPANI TECH.",aiDesc:"Zana na wasaidizi wa AI",moviesDesc:"Filamu na clips za DJ za kila wiki",cyber:"Cyber Shield",cyberDesc:"Jifunze, linda na zuia vitisho",supportDesc:"Msaada kwa watumiaji",openSection:"Fungua sehemu →",servicesTitle:"✦ Huduma Zote",servicesDesc:"Chunguza huduma za MJAPANI TECH.",searchPlaceholder:"Tafuta huduma...",developer:"Kituo cha Watengenezaji",developerDesc:"Tengeneza tovuti na miradi ya kidijitali",marketplace:"Soko la Kidijitali",marketplaceDesc:"Gundua bidhaa na huduma za kidijitali",education:"Elimu",educationDesc:"Nyenzo za kujifunza na mafunzo",entertainment:"Burudani",entertainmentDesc:"Muziki na burudani za kidijitali",business:"Kituo cha Biashara",businessDesc:"Zana za kidijitali kukuza biashara",hosting:"Kituo cha Hosting",hostingDesc:"Huduma za hosting na uchapishaji",community:"Jumuiya",communityDesc:"Ungana na kubadilishana mawazo",noResults:"Hakuna huduma iliyopatikana.",aiTitle:"✦ Kituo cha AI",aiSectionDesc:"Chunguza zana na wasaidizi wa akili mnemba.",aiAssistant:"Msaidizi wa AI",aiComing:"Uunganishaji wa msaidizi wa AI unapangwa kwa sasisho lijalo.",aiTools:"Zana za AI",aiToolsDesc:"Zana mbalimbali za AI zitawekwa hapa.",moviesTitle:"🎬 Duka la Filamu na DJ Clips",moviesIntro:"Tazama orodha ya filamu na clips za DJ zinazopatikana.",movieSearch:"Tafuta filamu au clips...",allCategories:"Aina zote",moviesOnly:"Filamu",djClips:"DJ Clips",comingSoon:"VINAKUJA HIVI KARIBUNI",newReleases:"Filamu mpya zinakuja hivi karibuni",moviePlaceholder:"Orodha mpya itawekwa hapa baada ya kukaguliwa.",viewDetails:"Angalia maelezo",djWeekly:"DJ CLIPS ZA KILA WIKI",weeklyMixes:"DJ Clips za Kila Wiki",djPlaceholder:"Mix na clips za DJ zitaongezwa kwenye orodha hii.",movieNotice:"Huu ni mwonekano wa awali tu. Bidhaa, bei na upakuaji vitaonekana vitakapotangazwa rasmi. Upakuaji unaweza kuhitaji uhakiki na idhini ya malipo.",advertiseTitle:"📢 Tangaza Channel",advertiseDesc:"Wasilisha channel yako kwa ukaguzi na matangazo.",advertisePrice:"Gharama ya matangazo: TSh 2,000",channelName:"Jina la channel",phone:"Namba yako ya simu",channelLink:"Kiungo cha channel",channelDescription:"Elezea channel yako",submitRequest:"Wasilisha ombi",advertiseNote:"Fomu hii kwa sasa huandaa ombi kwenye kifaa chako; haitumi wala kuhifadhi taarifa kwenye seva.",trendingTitle:"▶ Video Zinazovuma",trendingDesc:"Chunguza mada maarufu YouTube.",technology:"Teknolojia",artificialIntelligence:"AI",gaming:"Michezo",music:"Muziki na Burudani",trendingNote:"Viungo hivi hufungua matokeo ya utafutaji YouTube; video za moja kwa moja zitaongezwa baadaye.",supportTitle:"◉ Kituo cha Msaada",supportText:"Wasiliana na timu ya msaada kuhusu huduma za MJAPANI TECH.",whatsappSupport:"Wasiliana na Msaada WhatsApp →",supportHours:"Majibu ya msaada hutolewa wakati wa kazi.",futureTitle:"Vinakuja Baadaye",futureDesc:"Huduma nyingine za jukwaa zimepangwa.",wallet:"Wallet ya Kidijitali",walletDesc:"Imepangwa kwa toleo lijalo.",premium:"Uanachama Premium",premiumDesc:"Umepangwa kwa toleo lijalo.",footerLine:"Mfumo wa kidijitali wa kimataifa unaoendeshwa na teknolojia, AI, ubunifu na maendeleo.",rights:"Haki zote zimehifadhiwa.",information:"Taarifa",close:"Funga",catalogueInfo:"Hii ni orodha ya majaribio. Orodha mpya itaongezwa baada ya kukaguliwa na kuidhinishwa."}
+en:{direct:"DIRECT ACCESS",navigation:"NAVIGATION",platform:"PLATFORM",home:"⌂ Home",quick:"⚡ Quick Access",allServices:"✦ All Services",aiCenter:"AI Center",movies:"Movies & DJ Clips",advertise:"Advertise a Channel",trending:"Trending Videos",support:"Support Center",future:"Coming Later",futureDigital:"THE FUTURE IS DIGITAL",welcome:"WELCOME TO",heroDesc:"A global digital ecosystem powered by technology, artificial intelligence, innovation and creativity.",explore:"Explore Platform →",quickTitle:"⚡ Quick Access",quickDesc:"Jump directly to the most-used areas of MJAPANI TECH.",aiDesc:"AI tools & assistants",moviesDesc:"Movies and DJ weekly clips",cyber:"Cyber Shield",cyberDesc:"Learn, protect and defend",supportDesc:"Help and customer support",openSection:"Open section →",servicesTitle:"✦ All Services",servicesDesc:"Explore the MJAPANI TECH digital ecosystem.",searchPlaceholder:"Search services...",developer:"Developer Hub",developerDesc:"Build websites and digital projects",marketplace:"Marketplace",marketplaceDesc:"Discover digital products and services",education:"Education",educationDesc:"Learning resources and training",entertainment:"Entertainment",entertainmentDesc:"Music and digital entertainment",business:"Business Center",businessDesc:"Digital tools for business growth",hosting:"Hosting Center",hostingDesc:"Hosting and deployment services",community:"Community",communityDesc:"Connect and share ideas",noResults:"No matching services found.",aiTitle:"✦ AI Center",aiSectionDesc:"Explore artificial intelligence tools and assistants.",aiAssistant:"AI Assistant",aiComing:"AI assistant integration is planned for a future update.",aiTools:"AI Tools",aiToolsDesc:"A collection of useful AI tools will appear here.",moviesTitle:"🎬 Movies & DJ Clips Store",moviesIntro:"Browse movies and weekly DJ clips available on the platform.",movieSearch:"Search movies or clips...",allCategories:"All categories",moviesOnly:"Movies",djClips:"DJ Clips",movieNotice:"Only officially published items appear here. Download access may require payment review and approval.",advertiseTitle:"📢 Advertise a Channel",advertiseDesc:"Submit your channel for review and promotion.",advertisePrice:"Promotion fee: TSh 2,000",channelName:"Channel name",phone:"Your phone number",channelLink:"Channel link",channelDescription:"Describe your channel",submitRequest:"Submit request",advertiseNote:"This form currently prepares a request on your device; it does not send or store it on a server.",trendingTitle:"▶ Trending Videos",trendingDesc:"Explore popular topics on YouTube.",technology:"Technology",artificialIntelligence:"AI",gaming:"Gaming",music:"Music & Entertainment",trendingNote:"These links open YouTube search results; a live video feed is planned for later.",supportTitle:"◉ Support Center",supportText:"Contact the support team for help with MJAPANI TECH services.",whatsappSupport:"Contact Support on WhatsApp →",supportHours:"Support replies are handled during working hours.",futureTitle:"Coming Later",futureDesc:"More platform services are planned.",wallet:"Digital Wallet",walletDesc:"Planned for a future release.",premium:"Premium Membership",premiumDesc:"Planned for a future release.",footerLine:"A global digital ecosystem powered by technology, AI, innovation and creativity.",rights:"All rights reserved.",information:"Information",close:"Close",catalogueInfo:"This catalogue shows published movies and DJ clips."},
+sw:{direct:"INGIA MOJA KWA MOJA",navigation:"MENYU",platform:"JUKWAA",home:"⌂ Mwanzo",quick:"⚡ Ufikiaji wa Haraka",allServices:"✦ Huduma Zote",aiCenter:"Kituo cha AI",movies:"Filamu na DJ Clips",advertise:"Tangaza Channel",trending:"Video Zinazovuma",support:"Kituo cha Msaada",future:"Vinakuja Baadaye",futureDigital:"SIKU ZIJAZO NI ZA KIDIJITALI",welcome:"KARIBU KWENYE",heroDesc:"Mfumo wa kidijitali wa kimataifa unaoendeshwa na teknolojia, akili mnemba, ubunifu na maendeleo.",explore:"Chunguza Jukwaa →",quickTitle:"⚡ Ufikiaji wa Haraka",quickDesc:"Fungua sehemu zinazotumika zaidi za MJAPANI TECH.",aiDesc:"Zana na wasaidizi wa AI",moviesDesc:"Filamu na clips za DJ za kila wiki",cyber:"Cyber Shield",cyberDesc:"Jifunze, linda na zuia vitisho",supportDesc:"Msaada kwa watumiaji",openSection:"Fungua sehemu →",servicesTitle:"✦ Huduma Zote",servicesDesc:"Chunguza huduma za MJAPANI TECH.",searchPlaceholder:"Tafuta huduma...",developer:"Kituo cha Watengenezaji",developerDesc:"Tengeneza tovuti na miradi ya kidijitali",marketplace:"Soko la Kidijitali",marketplaceDesc:"Gundua bidhaa na huduma za kidijitali",education:"Elimu",educationDesc:"Nyenzo za kujifunza na mafunzo",entertainment:"Burudani",entertainmentDesc:"Muziki na burudani za kidijitali",business:"Kituo cha Biashara",businessDesc:"Zana za kidijitali kukuza biashara",hosting:"Kituo cha Hosting",hostingDesc:"Huduma za hosting na uchapishaji",community:"Jumuiya",communityDesc:"Ungana na kubadilishana mawazo",noResults:"Hakuna huduma iliyopatikana.",aiTitle:"✦ Kituo cha AI",aiSectionDesc:"Chunguza zana na wasaidizi wa akili mnemba.",aiAssistant:"Msaidizi wa AI",aiComing:"Uunganishaji wa msaidizi wa AI unapangwa kwa sasisho lijalo.",aiTools:"Zana za AI",aiToolsDesc:"Zana mbalimbali za AI zitawekwa hapa.",moviesTitle:"🎬 Duka la Filamu na DJ Clips",moviesIntro:"Tazama orodha ya filamu na clips za DJ zinazopatikana.",movieSearch:"Tafuta filamu au clips...",allCategories:"Aina zote",moviesOnly:"Filamu",djClips:"DJ Clips",movieNotice:"Maudhui yaliyochapishwa rasmi pekee ndiyo yataonekana hapa. Upakuaji unaweza kuhitaji uhakiki wa malipo.",advertiseTitle:"📢 Tangaza Channel",advertiseDesc:"Wasilisha channel yako kwa ukaguzi na matangazo.",advertisePrice:"Gharama ya matangazo: TSh 2,000",channelName:"Jina la channel",phone:"Namba yako ya simu",channelLink:"Kiungo cha channel",channelDescription:"Elezea channel yako",submitRequest:"Wasilisha ombi",advertiseNote:"Fomu hii kwa sasa huandaa ombi kwenye kifaa chako; haitumi wala kuhifadhi taarifa kwenye seva.",trendingTitle:"▶ Video Zinazovuma",trendingDesc:"Chunguza mada maarufu YouTube.",technology:"Teknolojia",artificialIntelligence:"AI",gaming:"Michezo",music:"Muziki na Burudani",trendingNote:"Viungo hivi hufungua matokeo ya utafutaji YouTube; video za moja kwa moja zitaongezwa baadaye.",supportTitle:"◉ Kituo cha Msaada",supportText:"Wasiliana na timu ya msaada kuhusu huduma za MJAPANI TECH.",whatsappSupport:"Wasiliana na Msaada WhatsApp →",supportHours:"Majibu ya msaada hutolewa wakati wa kazi.",futureTitle:"Vinakuja Baadaye",futureDesc:"Huduma nyingine za jukwaa zimepangwa.",wallet:"Wallet ya Kidijitali",walletDesc:"Imepangwa kwa toleo lijalo.",premium:"Uanachama Premium",premiumDesc:"Umepangwa kwa toleo lijalo.",footerLine:"Mfumo wa kidijitali wa kimataifa unaoendeshwa na teknolojia, AI, ubunifu na maendeleo.",rights:"Haki zote zimehifadhiwa.",information:"Taarifa",close:"Funga",catalogueInfo:"Orodha hii inaonyesha filamu na DJ clips zilizochapishwa."}
 };
 const languageNames={ar:"العربية",fr:"Français",es:"Español",pt:"Português",de:"Deutsch",zh:"中文",hi:"हिन्दी",ja:"日本語",ko:"한국어",ru:"Русский",tr:"Türkçe",id:"Bahasa Indonesia",it:"Italiano"};
-const baseEnglish=translations.en;
-const extra={
-ar:{direct:"دخول مباشر",navigation:"التنقل",platform:"المنصة",home:"⌂ الرئيسية",quick:"⚡ وصول سريع",allServices:"✦ جميع الخدمات",aiCenter:"مركز الذكاء الاصطناعي",movies:"الأفلام ومقاطع DJ",advertise:"أعلن عن قناة",trending:"الفيديوهات الرائجة",support:"مركز الدعم",future:"قريباً",futureDigital:"المستقبل رقمي",welcome:"مرحباً بك في",heroDesc:"منظومة رقمية عالمية مدعومة بالتكنولوجيا والذكاء الاصطناعي والابتكار والإبداع.",explore:"استكشف المنصة ←",servicesTitle:"✦ جميع الخدمات",moviesTitle:"🎬 متجر الأفلام ومقاطع DJ",advertiseTitle:"📢 أعلن عن قناة",supportTitle:"◉ مركز الدعم",futureTitle:"قريباً",close:"إغلاق"},
-fr:{direct:"ACCÈS DIRECT",navigation:"NAVIGATION",home:"⌂ Accueil",quick:"⚡ Accès rapide",allServices:"✦ Tous les services",aiCenter:"Centre IA",movies:"Films et clips DJ",advertise:"Promouvoir une chaîne",trending:"Vidéos tendance",support:"Centre d'assistance",future:"À venir",welcome:"BIENVENUE CHEZ",heroDesc:"Un écosystème numérique mondial porté par la technologie, l'intelligence artificielle, l'innovation et la créativité.",explore:"Explorer la plateforme →",servicesTitle:"✦ Tous les services",moviesTitle:"🎬 Boutique de films et clips DJ",advertiseTitle:"📢 Promouvoir une chaîne",supportTitle:"◉ Centre d'assistance",close:"Fermer"},
-es:{direct:"ACCESO DIRECTO",navigation:"NAVEGACIÓN",home:"⌂ Inicio",quick:"⚡ Acceso rápido",allServices:"✦ Todos los servicios",aiCenter:"Centro de IA",movies:"Películas y clips DJ",advertise:"Anunciar un canal",trending:"Vídeos populares",support:"Centro de ayuda",future:"Próximamente",welcome:"BIENVENIDO A",heroDesc:"Un ecosistema digital global impulsado por tecnología, inteligencia artificial, innovación y creatividad.",explore:"Explorar plataforma →",servicesTitle:"✦ Todos los servicios",moviesTitle:"🎬 Tienda de películas y clips DJ",advertiseTitle:"📢 Anunciar un canal",supportTitle:"◉ Centro de ayuda",close:"Cerrar"},
-pt:{direct:"ACESSO DIRETO",navigation:"NAVEGAÇÃO",home:"⌂ Início",quick:"⚡ Acesso rápido",allServices:"✦ Todos os serviços",aiCenter:"Centro de IA",movies:"Filmes e clipes de DJ",advertise:"Anunciar um canal",trending:"Vídeos em alta",support:"Central de suporte",future:"Em breve",welcome:"BEM-VINDO À",heroDesc:"Um ecossistema digital global impulsionado por tecnologia, inteligência artificial, inovação e criatividade.",explore:"Explorar plataforma →",servicesTitle:"✦ Todos os serviços",moviesTitle:"🎬 Loja de filmes e clipes DJ",advertiseTitle:"📢 Anunciar um canal",supportTitle:"◉ Central de suporte",close:"Fechar"},
-de:{direct:"DIREKTZUGRIFF",navigation:"NAVIGATION",home:"⌂ Startseite",quick:"⚡ Schnellzugriff",allServices:"✦ Alle Dienste",aiCenter:"KI-Zentrum",movies:"Filme und DJ-Clips",advertise:"Kanal bewerben",trending:"Trendvideos",support:"Support-Center",future:"Demnächst",welcome:"WILLKOMMEN BEI",heroDesc:"Ein globales digitales Ökosystem, angetrieben von Technologie, künstlicher Intelligenz, Innovation und Kreativität.",explore:"Plattform erkunden →",servicesTitle:"✦ Alle Dienste",moviesTitle:"🎬 Film- und DJ-Clip-Shop",advertiseTitle:"📢 Kanal bewerben",supportTitle:"◉ Support-Center",close:"Schließen"},
-zh:{direct:"直接访问",navigation:"导航",home:"⌂ 首页",quick:"⚡ 快速访问",allServices:"✦ 所有服务",aiCenter:"人工智能中心",movies:"电影和DJ片段",advertise:"推广频道",trending:"热门视频",support:"支持中心",future:"即将推出",welcome:"欢迎来到",heroDesc:"由技术、人工智能、创新和创造力驱动的全球数字生态系统。",explore:"探索平台 →",servicesTitle:"✦ 所有服务",moviesTitle:"🎬 电影和DJ片段商店",advertiseTitle:"📢 推广频道",supportTitle:"◉ 支持中心",close:"关闭"},
-hi:{direct:"सीधी पहुँच",navigation:"नेविगेशन",home:"⌂ होम",quick:"⚡ त्वरित पहुँच",allServices:"✦ सभी सेवाएँ",aiCenter:"AI केंद्र",movies:"फिल्में और DJ क्लिप",advertise:"चैनल का विज्ञापन",trending:"लोकप्रिय वीडियो",support:"सहायता केंद्र",future:"जल्द आ रहा है",welcome:"आपका स्वागत है",heroDesc:"प्रौद्योगिकी, कृत्रिम बुद्धिमत्ता, नवाचार और रचनात्मकता से संचालित वैश्विक डिजिटल इकोसिस्टम।",explore:"प्लेटफ़ॉर्म देखें →",servicesTitle:"✦ सभी सेवाएँ",moviesTitle:"🎬 फिल्म और DJ क्लिप स्टोर",advertiseTitle:"📢 चैनल का विज्ञापन",supportTitle:"◉ सहायता केंद्र",close:"बंद करें"},
-ja:{direct:"ダイレクトアクセス",navigation:"ナビゲーション",home:"⌂ ホーム",quick:"⚡ クイックアクセス",allServices:"✦ すべてのサービス",aiCenter:"AIセンター",movies:"映画・DJクリップ",advertise:"チャンネルを宣伝",trending:"人気動画",support:"サポートセンター",future:"近日公開",welcome:"ようこそ",heroDesc:"テクノロジー、人工知能、革新、創造性を活用したグローバルなデジタルエコシステム。",explore:"プラットフォームを見る →",servicesTitle:"✦ すべてのサービス",moviesTitle:"🎬 映画・DJクリップストア",advertiseTitle:"📢 チャンネルを宣伝",supportTitle:"◉ サポートセンター",close:"閉じる"},
-ko:{direct:"직접 접속",navigation:"탐색",home:"⌂ 홈",quick:"⚡ 빠른 이용",allServices:"✦ 모든 서비스",aiCenter:"AI 센터",movies:"영화 및 DJ 클립",advertise:"채널 광고",trending:"인기 동영상",support:"지원 센터",future:"출시 예정",welcome:"환영합니다",heroDesc:"기술, 인공지능, 혁신과 창의성으로 구동되는 글로벌 디지털 생태계.",explore:"플랫폼 둘러보기 →",servicesTitle:"✦ 모든 서비스",moviesTitle:"🎬 영화 및 DJ 클립 스토어",advertiseTitle:"📢 채널 광고",supportTitle:"◉ 지원 센터",close:"닫기"},
-ru:{direct:"ПРЯМОЙ ДОСТУП",navigation:"НАВИГАЦИЯ",home:"⌂ Главная",quick:"⚡ Быстрый доступ",allServices:"✦ Все услуги",aiCenter:"Центр ИИ",movies:"Фильмы и DJ-клипы",advertise:"Реклама канала",trending:"Популярные видео",support:"Центр поддержки",future:"Скоро",welcome:"ДОБРО ПОЖАЛОВАТЬ В",heroDesc:"Глобальная цифровая экосистема на основе технологий, искусственного интеллекта, инноваций и творчества.",explore:"Открыть платформу →",servicesTitle:"✦ Все услуги",moviesTitle:"🎬 Магазин фильмов и DJ-клипов",advertiseTitle:"📢 Реклама канала",supportTitle:"◉ Центр поддержки",close:"Закрыть"},
-tr:{direct:"DOĞRUDAN ERİŞİM",navigation:"GEZİNME",home:"⌂ Ana Sayfa",quick:"⚡ Hızlı Erişim",allServices:"✦ Tüm Hizmetler",aiCenter:"Yapay Zekâ Merkezi",movies:"Filmler ve DJ Klipleri",advertise:"Kanal Tanıtımı",trending:"Trend Videolar",support:"Destek Merkezi",future:"Yakında",welcome:"HOŞ GELDİNİZ",heroDesc:"Teknoloji, yapay zekâ, yenilik ve yaratıcılıkla güçlendirilmiş küresel dijital ekosistem.",explore:"Platformu keşfet →",servicesTitle:"✦ Tüm Hizmetler",moviesTitle:"🎬 Film ve DJ Klip Mağazası",advertiseTitle:"📢 Kanal Tanıtımı",supportTitle:"◉ Destek Merkezi",close:"Kapat"},
-id:{direct:"AKSES LANGSUNG",navigation:"NAVIGASI",home:"⌂ Beranda",quick:"⚡ Akses Cepat",allServices:"✦ Semua Layanan",aiCenter:"Pusat AI",movies:"Film & Klip DJ",advertise:"Promosikan Channel",trending:"Video Tren",support:"Pusat Bantuan",future:"Segera Hadir",welcome:"SELAMAT DATANG DI",heroDesc:"Ekosistem digital global yang didukung teknologi, kecerdasan buatan, inovasi, dan kreativitas.",explore:"Jelajahi Platform →",servicesTitle:"✦ Semua Layanan",moviesTitle:"🎬 Toko Film & Klip DJ",advertiseTitle:"📢 Promosikan Channel",supportTitle:"◉ Pusat Bantuan",close:"Tutup"},
-it:{direct:"ACCESSO DIRETTO",navigation:"NAVIGAZIONE",home:"⌂ Home",quick:"⚡ Accesso rapido",allServices:"✦ Tutti i servizi",aiCenter:"Centro IA",movies:"Film e clip DJ",advertise:"Pubblicizza un canale",trending:"Video di tendenza",support:"Centro assistenza",future:"Prossimamente",welcome:"BENVENUTO SU",heroDesc:"Un ecosistema digitale globale basato su tecnologia, intelligenza artificiale, innovazione e creatività.",explore:"Esplora la piattaforma →",servicesTitle:"✦ Tutti i servizi",moviesTitle:"🎬 Negozio di film e clip DJ",advertiseTitle:"📢 Pubblicizza un canale",supportTitle:"◉ Centro assistenza",close:"Chiudi"}
-};
 function changeLanguage(lang){
- const dict={...baseEnglish,...(translations[lang]||{}),...(extra[lang]||{})};
+ const dict={...translations.en,...(translations[lang]||{})};
  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.textContent=dict[key];});
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const key=el.dataset.i18nPlaceholder;if(dict[key])el.placeholder=dict[key];});
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.body.style.textAlign=lang==="ar"?"right":"left";
- document.querySelector(".hero").style.textAlign="center";
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.body.style.textAlign=lang==="ar"?"right":"left";document.querySelector(".hero").style.textAlign="center";
 }
 function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
 function closeMenu(){document.getElementById("sidebar").classList.remove("open")}
@@ -245,38 +150,67 @@ function searchServices(){
  document.querySelectorAll(".service-card").forEach(card=>{const match=(card.innerText+" "+card.dataset.search).toLowerCase().includes(q);card.classList.toggle("hidden",!match);if(match)count++;});
  document.getElementById("noServices").classList.toggle("hidden",count!==0);
 }
-function filterMovies(){
- const q=document.getElementById("movieSearch").value.toLowerCase().trim();
- const category=document.getElementById("movieCategory").value;
- document.querySelectorAll(".movie-card").forEach(card=>{
-  const categoryMatch=category==="all"||card.dataset.category===category;
-  const textMatch=(card.innerText+" "+card.dataset.title).toLowerCase().includes(q);
-  card.classList.toggle("hidden",!(categoryMatch&&textMatch));
- });
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function safePoster(url){
+ if(!url)return "";
+ try{const parsed=new URL(url);return ["https:","http:"].includes(parsed.protocol)?parsed.href:"";}catch{return "";}
 }
+let publishedMedia=[];
+async function loadPublishedMedia(){
+ const grid=document.getElementById("movieGrid");
+ grid.innerHTML='<div class="empty">Loading published movies and DJ clips...</div>';
+ try{
+  const {data,error}=await supabaseClient.from("media_items").select("id,title,creator,description,category,price,currency,poster_url,media_url,status,created_at").eq("status","published").order("created_at",{ascending:false});
+  if(error)throw error;
+  publishedMedia=data||[];renderMovies();
+ }catch(error){
+  console.error("MJAPANI TECH media loading error:",error);
+  grid.innerHTML='<div class="empty">Unable to load the catalogue right now. Please refresh and try again.</div>';
+ }
+}
+function renderMovies(){
+ const grid=document.getElementById("movieGrid");
+ const query=document.getElementById("movieSearch").value.toLowerCase().trim();
+ const category=document.getElementById("movieCategory").value;
+ const filtered=publishedMedia.filter(item=>{
+  const categoryMatch=category==="all"||item.category===category;
+  const text=[item.title,item.creator,item.description,item.category].join(" ").toLowerCase();
+  return categoryMatch&&text.includes(query);
+ });
+ if(!filtered.length){grid.innerHTML='<div class="empty">No published movies or DJ clips found.</div>';return;}
+ grid.innerHTML=filtered.map(item=>{
+  const poster=safePoster(item.poster_url);
+  const type=item.category==="dj_clip"?"DJ CLIP":"MOVIE";
+  const amount=Number(item.price||0);
+  const price=amount>0?`${escapeHTML(item.currency||"TZS")} ${escapeHTML(amount)}`:"Free";
+  const media=safePoster(item.media_url);
+  return `<article class="card movie-card">
+   <div class="poster">${poster?`<img src="${escapeHTML(poster)}" alt="${escapeHTML(item.title)}" loading="lazy">`:"🎬"}</div>
+   <div class="movie-info"><span class="movie-tag">${type}</span><h3>${escapeHTML(item.title)}</h3>
+   ${item.creator?`<p>By: ${escapeHTML(item.creator)}</p>`:""}
+   <p>${escapeHTML(item.description||"")}</p><p style="color:var(--gold);margin-top:10px">${price}</p>
+   ${media?`<a class="small-btn" href="${escapeHTML(media)}" target="_blank" rel="noopener">Open media</a>`:""}
+   </div></article>`;
+ }).join("");
+}
+function filterMovies(){renderMovies();}
 function showInfoKey(key){
- const dict={...baseEnglish,...(translations[document.documentElement.lang]||{}),...(extra[document.documentElement.lang]||{})};
+ const dict={...translations.en,...(translations[document.documentElement.lang]||{})};
  document.getElementById("modalTitle").textContent=dict.information||"Information";
- document.getElementById("modalText").textContent=dict[key]||baseEnglish[key]||"";
+ document.getElementById("modalText").textContent=dict[key]||translations.en[key]||"";
  document.getElementById("infoModal").classList.add("show");
 }
 function hideModal(){document.getElementById("infoModal").classList.remove("show")}
 function submitAd(event){
  event.preventDefault();
- const values={
-  name:document.getElementById("channelName").value.trim(),
-  phone:document.getElementById("phone").value.trim(),
-  link:document.getElementById("channelLink").value.trim(),
-  description:document.getElementById("channelDescription").value.trim()
- };
- const body=`MJAPANI TECH - Channel advertising request\nChannel: ${values.name}\nPhone: ${values.phone}\nLink: ${values.link}\nDescription: ${values.description}`;
- const dict={...baseEnglish,...(translations[document.documentElement.lang]||{}),...(extra[document.documentElement.lang]||{})};
- document.getElementById("modalTitle").textContent=dict.information||"Information";
- document.getElementById("modalText").textContent="Your request is ready on this device, but this demo form does not send it to MJAPANI TECH. Please contact Support on WhatsApp to submit it.";
+ const body=`MJAPANI TECH - Channel advertising request\nChannel: ${document.getElementById("channelName").value.trim()}\nPhone: ${document.getElementById("phone").value.trim()}\nLink: ${document.getElementById("channelLink").value.trim()}\nDescription: ${document.getElementById("channelDescription").value.trim()}`;
+ document.getElementById("modalTitle").textContent="Information";
+ document.getElementById("modalText").textContent="This advertising form is not connected to the database yet. Please contact Support on WhatsApp to submit your request.";
  document.getElementById("infoModal").classList.add("show");
  console.log(body);
 }
 document.getElementById("year").textContent=new Date().getFullYear();
+loadPublishedMedia();
 </script>
 </body>
-                              </html>
+</html>
